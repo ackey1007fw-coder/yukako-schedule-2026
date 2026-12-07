@@ -1562,7 +1562,18 @@ try {
     "角館セクションに緑の中で微笑む写真が無い"
   );
   const { galleryPhotos } = await server.ssrLoadModule("/src/data/photos.ts");
-  assert.deepEqual(galleryPhotos.slice(0, 4).map(photo => photo.src), [
+  assert.deepEqual(galleryPhotos.slice(0, 8).map(photo => photo.src), [
+    "/images/yukako-golden-glass-2026-12-07/offshot-02.jpg",
+    "/images/yukako-golden-glass-2026-12-07/offshot-03.jpg",
+    "/images/yukako-golden-glass-2026-12-07/offshot-04.jpg",
+    "/images/yukako-golden-glass-2026-offshots/dec-03.jpg",
+    "/images/yukako-golden-glass-2026-offshots/dec-04.jpg",
+    "/images/yukako-golden-glass-2026-offshots/dec-05.jpg",
+    "/images/yukako-golden-glass-2026-offshots/nov-02.jpg",
+    "/images/yukako-golden-glass-2026-offshots/nov-01.jpg"
+  ]);
+  const previousGalleryPhotos = galleryPhotos.slice(8);
+  assert.deepEqual(previousGalleryPhotos.slice(0, 4).map(photo => photo.src), [
     "/images/yukako-golden-glass-offshot-2026-10-23-01.webp",
     "/images/yukako-golden-glass-rehearsal-2026-10-22-01.webp",
     "/images/yukako-golden-glass-rehearsal-2026-10-22-02.webp",
@@ -1570,32 +1581,32 @@ try {
   ]);
   assert.ok(!galleryPhotos.some(photo => photo.src.includes("character-guide")), "告知資料を人物ギャラリーに混ぜない");
   assert.equal(
-    galleryPhotos[4]?.src,
+    previousGalleryPhotos[4]?.src,
     "/images/yukako-october-portrait-2026-10-01.jpg",
     "既存ギャラリーに10/1 海辺ポートレート写真が無い"
   );
   assert.equal(
-    galleryPhotos[5]?.src,
+    previousGalleryPhotos[5]?.src,
     "/images/yukako-summer-portrait-2026-09-25.jpg",
     "既存ギャラリーに9/25 海辺ポートレート写真が無い"
   );
   assert.equal(
-    galleryPhotos[6]?.src,
+    previousGalleryPhotos[6]?.src,
     "/images/yukako-theater-arms-open-story-2026-09-21.jpg",
     "既存ギャラリーから9/21 劇場ストーリーズ写真が消えている"
   );
   assert.equal(
-    galleryPhotos[7]?.src,
+    previousGalleryPhotos[7]?.src,
     "/images/baby-shark/baby-shark-hetty-with-babyshark-2026-09-18.jpg",
     "既存ギャラリーから9/18 ベイビーシャーク ヘッティー写真が消えている"
   );
   assert.equal(
-    galleryPhotos[8]?.src,
+    previousGalleryPhotos[8]?.src,
     "/images/yukako-mgj-miss-peace-reflection-2026-09-11.jpg",
     "既存ギャラリーから9/11 MISS PEACE振り返りの写真が消えている"
   );
   assert.equal(
-    galleryPhotos[11]?.src,
+    previousGalleryPhotos[11]?.src,
     "/images/yukako-omagari-shinchan-statue-2026-09-05.jpg",
     "既存ギャラリーにしんちゃん像の写真が無い"
   );

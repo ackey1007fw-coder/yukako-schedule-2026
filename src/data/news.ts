@@ -15,6 +15,62 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    date: "2026.12.7",
+    label: "X",
+    text: "『Golden & Glass』の配信チケット購入は12月8日23:59まで、視聴は12月20日23:59まで。優花子さんが出演を振り返った投稿から、共演者とのオフショット3枚をギャラリーに追加しました。",
+    url: "https://x.com/mokoopy/status/2129931684779003994",
+    listedAt: "2026.12.8",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.6",
+    label: "X",
+    text: "『Golden & Glass』の配信チケット購入と視聴の期限が延長に。優花子さんはC班のマリリン役。登場人物を紹介する画像は元の投稿で見られます。",
+    url: "https://x.com/mokoopy/status/2129581224771653884",
+    listedAt: "2026.12.8",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.5",
+    label: "X",
+    text: "エールカードや応援チェキなど、『Golden & Glass』の応援企画で支えてくれたみなさんへ、優花子さんがお礼を伝えています。",
+    url: "https://x.com/mokoopy/status/2129182894044422312",
+    listedAt: "2026.12.8",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.3",
+    label: "X",
+    text: "劇場に来られなかった方や、3つの班を見比べたい方へ。優花子さんが『Golden & Glass』の配信を案内したときの投稿です。",
+    url: "https://x.com/mokoopy/status/2128498926416466288",
+    listedAt: "2026.12.8",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.2",
+    label: "X",
+    text: "マリリン役5人のオフショットとともに、『Golden & Glass』の配信を案内したときの投稿です。",
+    url: "https://x.com/mokoopy/status/2128137956309557383",
+    listedAt: "2026.12.8",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.24",
+    label: "X",
+    text: "『Golden & Glass』の初日を2日後に控え、優花子さんが3班それぞれのキャストと演出の違いを紹介。キャストの集合写真も公開しました。",
+    url: "https://x.com/mokoopy/status/2124888526089330884",
+    listedAt: "2026.12.8",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.22",
+    label: "X",
+    text: "『Golden & Glass』C班のマリリン役、吉井優花子さんのビジュアルが公開されました。白い衣装のポートレートです。",
+    url: "https://x.com/mokoopy/status/2124506223123083561",
+    listedAt: "2026.12.8",
+    embedXPost: true
+  },
+  {
     date: "2026.11.23",
     label: "Instagram",
     text: "MGJ NEXTの物語動画に優花子さんが出演🎬 TaTaさんの実体験をもとにしたお話です。TaTaさん、ガキさんと共演、出演協力はカイさん。#LGBTQ",

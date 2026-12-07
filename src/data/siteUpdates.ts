@@ -365,6 +365,7 @@ const standaloneUpdatesAll: SiteUpdate[] = [
 // ギャラリー自体の New 表示は photos.ts の galleryUpdate が担う。
 const standaloneUpdates: SiteUpdate[] = standaloneUpdatesAll.filter((update) => {
   if (update.id !== "gallery-update") return true;
+  if (update.sourceUrl && news.some((item) => item.date === update.date && normalizeUrl(item.url) === normalizeUrl(update.sourceUrl ?? ""))) return false;
   return !standaloneUpdatesAll.some((other) => {
     if (other.id === "gallery-update") return false;
     if (!other.date.startsWith(update.date.split(" ")[0])) return false;
@@ -416,6 +417,15 @@ const standaloneCoversNews = (item: (typeof news)[number]) =>
 
 // 本文・投稿日は news を正本にし、告知を読むための補足だけを元投稿URLで結び付ける。
 const newsContext: Partial<Record<string, Pick<SiteUpdate, "summary" | "additionalSource" | "image" | "imageLayout" | "anchor">>> = {
+  "https://x.com/mokoopy/status/2129931684779003994": {
+    image: goldenGlassPostPhotos["2129931684779003994"][0],
+    imageLayout: "contain",
+    anchor: "#gallery",
+    additionalSource: {
+      url: "https://x.com/yukako_produce/status/2129229550920057234",
+      label: "公演アカウントの配信期限の案内"
+    }
+  },
   "https://x.com/mokoopy/status/2113625367936373199": { image: goldenGlassPostPhotos["2113625367936373199"][0], imageLayout: "contain" },
   "https://x.com/mokoopy/status/2113254122300575911": { image: goldenGlassPostPhotos["2113254122300575911"][0], imageLayout: "contain" },
   "https://x.com/yukako_produce/status/2112484292324700222": {
