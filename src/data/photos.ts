@@ -14,7 +14,16 @@ const driveYukakoPhotos: GalleryPhoto[] = Array.from({ length: 118 }, (_, index)
   };
 });
 
+export const recentGoldenGlassGalleryPhotos: GalleryPhoto[] = [
+  ...goldenGlassPostPhotos["2129931684779003994"],
+  ...goldenGlassPostPhotos["2128498926416466288"],
+  ...goldenGlassPostPhotos["2128137956309557383"],
+  ...goldenGlassPostPhotos["2124888526089330884"],
+  ...goldenGlassPostPhotos["2124506223123083561"],
+];
+
 export const galleryPhotos: GalleryPhoto[] = [
+  ...recentGoldenGlassGalleryPhotos,
   ...goldenGlassPostPhotos["2113625367936373199"],
   ...goldenGlassPostPhotos["2113254122300575911"].slice(0, 3),
   {
@@ -115,8 +124,8 @@ export const galleryUpdate: {
   note: string;
   url: string;
 } = {
-  date: "2026.10.1",
+  date: "2026.12.7",
   platform: "X",
-  note: "「10月もよろしくね☺️🍁」——海辺のポートレート写真を追加",
-  url: "https://x.com/mokoopy/status/2105673651819598269"
+  note: "『Golden & Glass』の写真8枚",
+  url: "https://x.com/mokoopy/status/2129931684779003994"
 };

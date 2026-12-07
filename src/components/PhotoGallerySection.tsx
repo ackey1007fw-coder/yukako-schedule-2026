@@ -12,7 +12,7 @@ import {
   Sparkles,
   X
 } from "lucide-react";
-import { galleryPhotos, galleryUpdate } from "../data/photos";
+import { galleryPhotos, galleryUpdate, recentGoldenGlassGalleryPhotos } from "../data/photos";
 import { getResponsiveImageProps } from "../lib/responsiveImage";
 import { ActHeader } from "./ActHeader";
 
@@ -57,7 +57,10 @@ function useSwipe(onLeft: () => void, onRight: () => void) {
 }
 
 export function PhotoGallerySection() {
-  const [photoOrder] = useState(() => shufflePhotos(galleryPhotos));
+  const [photoOrder] = useState(() => {
+    const recentPaths = new Set(recentGoldenGlassGalleryPhotos.map(({ src }) => src));
+    return [...recentGoldenGlassGalleryPhotos, ...shufflePhotos(galleryPhotos.filter(({ src }) => !recentPaths.has(src)))];
+  });
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_PHOTOS);
