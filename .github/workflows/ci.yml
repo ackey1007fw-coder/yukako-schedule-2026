@@ -136,16 +136,24 @@ jobs:
                 assert.equal(await xArchive.count(), 1);
                 await xArchive.scrollIntoViewIfNeeded();
                 assert.equal(await xArchive.locator("article").count(), 12);
-                const latestNewsUrl = "https://x.com/mokoopy/status/2123107414807662882";
+                // 最新の投稿は入れ替わる。過去の掲載分は一覧を開いた後で検証する。
+                const { news } = await import("./src/data/news.ts");
+                const latestNewsUrl = news[0].url;
                 const goldenPostUrl = "https://x.com/yukako_produce/status/2113599620542824827";
                 const articleWithUrl = (url) => xArchive.locator('article:has(a[href="' + url + '"])');
-                assert.equal(await page.locator('#updates a[href="' + latestNewsUrl + '"]').count(), 1, "最新NEWSを先頭カードに載せる");
+                const featuredNews = page.locator("#updates article").first();
+                assert.equal(await featuredNews.locator('a:not([aria-hidden="true"])[href="' + latestNewsUrl + '"]').count(), 1, "最新NEWSを先頭カードに載せる");
                 await page.locator("#updates").getByRole("button", { name: /^過去の更新をすべて見る/ }).click();
-                assert.equal(await page.locator('#updates a[href="' + goldenPostUrl + '"]').count(), 1);
+                for (const url of [goldenPostUrl, "https://x.com/mokoopy/status/2123107414807662882", "https://x.com/mokoopy/status/2134621663677583682"]) {
+                  assert.equal(await page.locator('#updates a:not([aria-hidden="true"])[href="' + url + '"]').count(), 1, "元投稿リンクを履歴に1件ずつ残す");
+                }
                 const loadMoreArchive = xArchive.getByRole("button", { name: "過去の投稿をもっと見る" });
-                for (let n = 0; n < 5 && await articleWithUrl(goldenPostUrl).count() === 0; n++) {
+                const oldestPhotoUrl = "https://x.com/mokoopy/status/2113254122300575911";
+                while (await articleWithUrl(oldestPhotoUrl).count() === 0) {
+                  const before = await xArchive.locator("article").count();
                   assert.equal(await loadMoreArchive.count(), 1, "Xアーカイブに過去投稿の続きがある");
                   await loadMoreArchive.click();
+                  assert.ok(await xArchive.locator("article").count() > before, "X投稿の表示件数が増える");
                 }
                 const goldenPost = articleWithUrl(goldenPostUrl);
                 assert.equal(await goldenPost.count(), 1);

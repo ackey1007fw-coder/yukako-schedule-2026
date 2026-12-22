@@ -1075,6 +1075,25 @@ try {
   assert.equal(goldenGlassEventsForDay(events, "2026-11", 30).filter(event => event.id === goldenGlass.id).length, 1);
   assert.equal(goldenGlassEventsForDay(events, "2026-12", 1).filter(event => event.id === goldenGlass.id).length, 0);
   assert.equal(new URL(goldenGlassCalendarUrl(goldenGlass)).searchParams.get("dates"), "20261126/20261201");
+  assert.doesNotMatch([goldenGlass.displayDate, goldenGlass.summary, ...goldenGlass.badges].join(" "), /受付中/);
+  assert.match(goldenGlass.summary, /12月20日（日）23:59に終了/);
+  const nextStage = events.find(event => event.id === "yukako-stage-2027-02-20");
+  assert.ok(nextStage);
+  assert.equal(nextStage.startAt, "2027-02-20");
+  assert.equal(nextStage.venue, undefined);
+  assert.equal(new URL(goldenGlassCalendarUrl(nextStage)).searchParams.get("dates"), "20270220/20270221");
+  assert.equal(isGoldenGlassPast(nextStage, new Date("2027-02-20T23:59:59+09:00")), false);
+  assert.equal(isGoldenGlassPast(nextStage, new Date("2027-02-21T00:00:01+09:00")), true);
+  const { streamSchedule } = await server.ssrLoadModule("/src/data/streamSchedule.ts");
+  for (const slot of streamSchedule) {
+    const dayOfStream = renderToStaticMarkup(createElement(TodayNextPanel, {
+      todayEvents: [], nextEvent: nextStage, now: new Date(slot.date + "T12:00:00+09:00")
+    }));
+    assert.match(dayOfStream, /SHOWROOM配信/);
+    assert.match(dayOfStream, /href="#showroom"/);
+    assert.ok(dayOfStream.includes(slot.time));
+    assert.doesNotMatch(dayOfStream, /今日は予定なし/);
+  }
   const timedFixture = { ...goldenGlass, endAt: "2026-11-30T21:00:00+09:00" };
   assert.equal(isGoldenGlassPast(timedFixture, new Date("2026-11-30T20:59:59+09:00")), false);
   assert.equal(isGoldenGlassPast(timedFixture, new Date("2026-11-30T21:00:01+09:00")), true);
@@ -1561,8 +1580,13 @@ try {
     kakunodateHtml.includes("yukako-kakunodate-forest-smile-2026-09-03.jpg"),
     "角館セクションに緑の中で微笑む写真が無い"
   );
-  const { galleryPhotos } = await server.ssrLoadModule("/src/data/photos.ts");
-  assert.deepEqual(galleryPhotos.slice(0, 4).map(photo => photo.src), [
+  const { galleryPhotos, recentGalleryPhotos } = await server.ssrLoadModule("/src/data/photos.ts");
+  assert.equal(recentGalleryPhotos.length, 23);
+  assert.deepEqual(galleryPhotos.slice(0, recentGalleryPhotos.length), recentGalleryPhotos);
+  assert.equal(new Set(recentGalleryPhotos.map(photo => photo.src)).size, 23);
+  assert.ok(!galleryPhotos.some(photo => photo.src.endsWith("12-15-1959-02.jpg")), "朝食写真は投稿内だけに載せる");
+  const previousGalleryPhotos = galleryPhotos.slice(recentGalleryPhotos.length);
+  assert.deepEqual(previousGalleryPhotos.slice(0, 4).map(photo => photo.src), [
     "/images/yukako-golden-glass-offshot-2026-10-23-01.webp",
     "/images/yukako-golden-glass-rehearsal-2026-10-22-01.webp",
     "/images/yukako-golden-glass-rehearsal-2026-10-22-02.webp",
@@ -1570,32 +1594,32 @@ try {
   ]);
   assert.ok(!galleryPhotos.some(photo => photo.src.includes("character-guide")), "告知資料を人物ギャラリーに混ぜない");
   assert.equal(
-    galleryPhotos[4]?.src,
+    previousGalleryPhotos[4]?.src,
     "/images/yukako-october-portrait-2026-10-01.jpg",
     "既存ギャラリーに10/1 海辺ポートレート写真が無い"
   );
   assert.equal(
-    galleryPhotos[5]?.src,
+    previousGalleryPhotos[5]?.src,
     "/images/yukako-summer-portrait-2026-09-25.jpg",
     "既存ギャラリーに9/25 海辺ポートレート写真が無い"
   );
   assert.equal(
-    galleryPhotos[6]?.src,
+    previousGalleryPhotos[6]?.src,
     "/images/yukako-theater-arms-open-story-2026-09-21.jpg",
     "既存ギャラリーから9/21 劇場ストーリーズ写真が消えている"
   );
   assert.equal(
-    galleryPhotos[7]?.src,
+    previousGalleryPhotos[7]?.src,
     "/images/baby-shark/baby-shark-hetty-with-babyshark-2026-09-18.jpg",
     "既存ギャラリーから9/18 ベイビーシャーク ヘッティー写真が消えている"
   );
   assert.equal(
-    galleryPhotos[8]?.src,
+    previousGalleryPhotos[8]?.src,
     "/images/yukako-mgj-miss-peace-reflection-2026-09-11.jpg",
     "既存ギャラリーから9/11 MISS PEACE振り返りの写真が消えている"
   );
   assert.equal(
-    galleryPhotos[11]?.src,
+    previousGalleryPhotos[11]?.src,
     "/images/yukako-omagari-shinchan-statue-2026-09-05.jpg",
     "既存ギャラリーにしんちゃん像の写真が無い"
   );
