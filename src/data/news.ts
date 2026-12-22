@@ -15,14 +15,345 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    date: "2026.12.20",
+    label: "X",
+    text: "『Golden & Glass』の配信は12月20日で終了。優花子さんと共演者のオフショットを添えて、感想は #ゆかマリリン へ🌹",
+    url: "https://x.com/mokoopy/status/2134621663677583682",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.19",
+    label: "X",
+    text: "配信最後の週末は、12月20日23:59まで何度でも。公演アカウントに写真20枚がずらり。#ゆかマリリン",
+    url: "https://x.com/yukako_produce/status/2134289723380449373",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.15",
+    label: "X",
+    text: "髪を切ってから初めての普段メイクで、モーニングへ。ショートヘアの優花子さんと朝のひと皿🍽️",
+    url: "https://x.com/mokoopy/status/2132792744888463392",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.14",
+    label: "X",
+    text: "SHOWROOMから次の舞台のお知らせ。「次回の舞台出演は2/20🦈🎶」　2027年2月20日（土）、まずは日付をカレンダーに。",
+    url: "https://x.com/mokoopy/status/2132412041894015049",
+    listedAt: "2026.12.22",
+    siteUpdateId: "yukako-stage-2027-02-20",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.13",
+    label: "X",
+    text: "#ゆかマリリン 12月13日正午までの入金分は、発送・メール送付ともに完了。不足や不具合の連絡先は公演HPの制作部へ。",
+    url: "https://x.com/yukako_produce/status/2132037791509066041",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.12",
+    label: "X",
+    text: "観劇の記念に、歌詞付きの上演脚本と、フライヤーカード＆公演ステッカー。最後の物販は12月13日で受付終了。#ゆかマリリン",
+    url: "https://x.com/yukako_produce/status/2131751883924730088",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.9",
+    label: "X",
+    text: "優花子さんのおすすめは、公演アカウントの映像。『Golden & Glass』の舞台をもう一度、引用元の動画で🎶",
+    url: "https://x.com/mokoopy/status/2130316591544033357",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.8",
+    label: "X",
+    text: "ミュージカル『Golden & Glass』の映像を公演アカウントから。配信チケットと全12曲の歌唱映像は12月8日で販売終了。",
+    url: "https://x.com/yukako_produce/status/2130306650225668368",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.7",
+    label: "X",
+    text: "マリリンとして舞台に立った2時間超。優花子さんが振り返る主演の日々と、共演者とのオフショット。#ゆかマリリン",
+    url: "https://x.com/mokoopy/status/2129931684779003994",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.7",
+    label: "Instagram",
+    text: "MGJ NEXTの物語動画「大切な友達とさよならした理由。」に優花子さんが出演。TaTaさんの実体験をもとにした一編です。",
+    url: "https://www.instagram.com/reel/DgpKlzfMVqu/",
+    listedAt: "2026.12.22"
+  },
+  {
+    date: "2026.12.6",
+    label: "X",
+    text: "『Golden & Glass』C班のマリリンは優花子さん。共演者と役名を一緒に追える人物紹介も🌹",
+    url: "https://x.com/mokoopy/status/2129581224771653884",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.6",
+    label: "X",
+    text: "劇場で観た方にも、来られなかった方にも。優花子さんから『Golden & Glass』の配信期間延長のお知らせ。",
+    url: "https://x.com/mokoopy/status/2129571213194535200",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.6",
+    label: "X",
+    text: "#ゆかマリリン 配信の視聴期限は12月20日23:59までに延長。購入済みの歌唱映像は視聴期限なし。公演アカウントの写真はC・B・A班の順に。",
+    url: "https://x.com/yukako_produce/status/2129229550920057234",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.5",
+    label: "X",
+    text: "C班マリリンへ届いたエールカード、応援チェキ、メッセージ動画のご注文。優花子さんから応援してくれたみなさんへ、ありがとうの一枚🌹",
+    url: "https://x.com/mokoopy/status/2129182894044422312",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.4",
+    label: "X",
+    text: "CM枠やエールカードでキャストとスタッフを支えたみなさんへ。公演アカウントから感謝を込めて。#ゆかマリリン",
+    url: "https://x.com/yukako_produce/status/2128845529518129512",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.3",
+    label: "X",
+    text: "花束を抱えたマリリンと、キャストの集合写真。配信では3班の演じ方を見比べる楽しみも🌹",
+    url: "https://x.com/mokoopy/status/2128498926416466288",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.2",
+    label: "X",
+    text: "マリリン役が5人そろってパチリ📸 『Golden & Glass』は翌12月3日から配信へ。",
+    url: "https://x.com/mokoopy/status/2128137956309557383",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.1",
+    label: "X",
+    text: "優花子さんのプロデュース第2弾が終演。C班のマリリンを演じ切った夜に、仲間と過ごした舞台を振り返って。#ゆかマリリン",
+    url: "https://x.com/mokoopy/status/2127428111629463628",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.1",
+    label: "X",
+    text: "『Golden & Glass』を観に来てくれた方、応援してくれた方、関係者のみなさんへ。終演直後の優花子さんからお礼の言葉。",
+    url: "https://x.com/mokoopy/status/2127428032663290306",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.30",
+    label: "X",
+    text: "「自分の人生は自分で選び取る。」ミュージカル『Golden & Glass』が両国で千穐楽を迎えました🌹",
+    url: "https://x.com/yukako_produce/status/2127414734966468850",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.30",
+    label: "Instagram",
+    text: "優花子さん出演のMGJ NEXTの物語動画。「もう嘘はつけない。僕が同窓会に不参加を押した理由…」をTaTaさんのリールで。",
+    url: "https://www.instagram.com/reel/DgXJFVsM2sa/",
+    listedAt: "2026.12.22"
+  },
+  {
+    date: "2026.11.30",
+    label: "X",
+    text: "いよいよ千穐楽。両国で12時にA班、15時30分にB班、19時に優花子さんのC班が最後の幕を開ける一日。#ゆかマリリン",
+    url: "https://x.com/yukako_produce/status/2127224484063314181",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.30",
+    label: "X",
+    text: "同じ脚本から生まれた、まるで違う3つの舞台。優花子さんのXに、A・B・C班それぞれの舞台写真が並びます。",
+    url: "https://x.com/mokoopy/status/2127088041177272814",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.30",
+    label: "X",
+    text: "4日目を終えて、残すは千穐楽。優花子さんから、マリリン役の仲間たちとC班への思い。#ゆかマリリン",
+    url: "https://x.com/mokoopy/status/2127077562824462782",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.30",
+    label: "X",
+    text: "『Golden & Glass』4日目の舞台から。公演アカウントには千穐楽を前にしたキャストの写真も。",
+    url: "https://x.com/yukako_produce/status/2127073162332721217",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.29",
+    label: "X",
+    text: "ナターシャとマリリンの場面を稽古していた頃の一枚。何度も練ったシーンが本番の舞台へ。#ゆかマリリン",
+    url: "https://x.com/mokoopy/status/2126749274117709833",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.29",
+    label: "Instagram",
+    text: "『Golden & Glass』C班のティザー映像。優花子さんいわく、キラキラのドレスはC班だけ✨",
+    url: "https://www.instagram.com/reel/DgS3j8_y0Rh/",
+    listedAt: "2026.12.22"
+  },
+  {
+    date: "2026.11.29",
+    label: "X",
+    text: "3日目のC班、優花子さんの予約で劇場に来てくれたのは15人。次は日曜のお昼、12時の回へ。#ゆかマリリン",
+    url: "https://x.com/mokoopy/status/2126739553360994397",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.29",
+    label: "X",
+    text: "C班のナターシャとマリリン。芝居ではぶつかり合い、舞台に立つ二人は支え合って。冬ちゃんとのツーショット🌹",
+    url: "https://x.com/mokoopy/status/2126729963730809169",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.29",
+    label: "X",
+    text: "『Golden & Glass』3日目を終えて、3班のティザー映像が公開に。公演アカウントからYouTubeへ🎬",
+    url: "https://x.com/yukako_produce/status/2126710902355640796",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.28",
+    label: "X",
+    text: "3日目のC班は15時30分開演。優花子さんの手には応援のエールカードがずらり。#ゆかマリリン",
+    url: "https://x.com/mokoopy/status/2126491937113067641",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.28",
+    label: "X",
+    text: "あと3回。『Golden & Glass』2日目を終えた優花子さんから、C班のみんなとの写真と、照明の灯る舞台の一枚。",
+    url: "https://x.com/mokoopy/status/2126366275832307790",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.28",
+    label: "X",
+    text: "2日目は芝居に歌にダンスに、客席からの感想も。公演アカウントの写真で振り返る『Golden & Glass』。",
+    url: "https://x.com/yukako_produce/status/2126334612377149745",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.27",
+    label: "X",
+    text: "初日を終えた優花子さんのひと言。「残り4公演、全員が輝き続けますように💫」　C班の集合写真も。#ゆかマリリン",
+    url: "https://x.com/mokoopy/status/2125970737731432807",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.26",
+    label: "X",
+    text: "『Golden & Glass』3班そろって初日を終えました。2日目のトップバッターは優花子さんのC班、12時開演。",
+    url: "https://x.com/yukako_produce/status/2125966060407165422",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.26",
+    label: "Instagram",
+    text: "『Golden & Glass』初日のInstagram。プロデューサーとして、そしてC班の主演・マリリン役として、両国の舞台へ。",
+    url: "https://www.instagram.com/p/DgMpxwlkkyL/",
+    listedAt: "2026.12.22"
+  },
+  {
+    date: "2026.11.26",
+    label: "X",
+    text: "#ゆかマリリン 初日はA班12時、B班15時30分、C班19時。公演アカウントに劇場での観劇案内も。",
+    url: "https://x.com/yukako_produce/status/2125751003974963436",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.26",
+    label: "X",
+    text: "初日を迎える『Golden & Glass』。劇場で支えてくださったエアスタのみなさんへ、優花子さんから感謝を込めて。",
+    url: "https://x.com/mokoopy/status/2125677443512197336",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.26",
+    label: "X",
+    text: "『Golden & Glass』初日の朝。19時開演のC班に、優花子さんがマリリン役で登場🌹",
+    url: "https://x.com/mokoopy/status/2125667641377583221",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.24",
+    label: "X",
+    text: "いよいよ小屋入り。2時間のミュージカル『Golden & Glass』、マリリンの写真にC班の開演時間を添えて。",
+    url: "https://x.com/mokoopy/status/2125228925576183827",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.24",
+    label: "X",
+    text: "初日まであと2日。キャストも演出も違う3つの班が、同じ『Golden & Glass』に挑みます。",
+    url: "https://x.com/mokoopy/status/2124888526089330884",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
+  {
     date: "2026.11.23",
     label: "Instagram",
     text: "MGJ NEXTの物語動画に優花子さんが出演🎬 TaTaさんの実体験をもとにしたお話です。TaTaさん、ガキさんと共演、出演協力はカイさん。#LGBTQ",
     url: "https://www.instagram.com/reel/DgFHclas0ca/",
     listedAt: "2026.11.23"
   },
-  // 2026.10.24以降の本人・プロデュース公開X。dateはJSTの元投稿日、listedAtはサイト掲載日。
-  // 画像は自己ホストせず、元投稿はX埋め込みで見る。
+  {
+    date: "2026.11.22",
+    label: "X",
+    text: "C班のマリリン、ビジュアル解禁🌹 白いドレスに金髪のカール。初日まであと4日の優花子さん。",
+    url: "https://x.com/mokoopy/status/2124506223123083561",
+    listedAt: "2026.12.22",
+    embedXPost: true
+  },
   {
     date: "2026.11.19",
     label: "X",
@@ -30,6 +361,13 @@ export const news: NewsItem[] = [
     url: "https://x.com/mokoopy/status/2123107414807662882",
     listedAt: "2026.11.19",
     embedXPost: true
+  },
+  {
+    date: "2026.11.18",
+    label: "Instagram",
+    text: "『Golden & Glass』初日まであと8日。優花子さんのInstagramに、マリリン・モンローを描くミュージカルの公演案内。",
+    url: "https://www.instagram.com/p/Df4tP2uGQYj/",
+    listedAt: "2026.12.22"
   },
   {
     date: "2026.11.18",
@@ -45,6 +383,14 @@ export const news: NewsItem[] = [
     text: "初日まであと10日😳 髪を33cm切りました✂️ 医療用ヘアドネーションのために伸ばしていた髪。新しい私のお芝居、楽しみにしててね☺️ ご予約目標あと38名❗️ 公演HPも公開中。#ゆかマリリン",
     url: "https://x.com/mokoopy/status/2123021873558827514",
     listedAt: "2026.11.19",
+    embedXPost: true
+  },
+  {
+    date: "2026.11.18",
+    label: "X",
+    text: "#ゆかマリリン 初日を前に、公演アカウントから応援コンテンツの案内。一部の受付は11月19日で締め切りに。",
+    url: "https://x.com/yukako_produce/status/2123014733150458070",
+    listedAt: "2026.12.22",
     embedXPost: true
   },
   {
@@ -81,7 +427,7 @@ export const news: NewsItem[] = [
   {
     date: "2026.11.8",
     label: "X",
-    text: "『Golden & Glass』稽古——マリリン像が濃くなってきた🌹 観劇チケットも受付中。#ゆかマリリン",
+    text: "『Golden & Glass』稽古——マリリン像が濃くなってきた🌹 当時の観劇チケットの案内も。#ゆかマリリン",
     url: "https://x.com/mokoopy/status/2119418679708590485",
     listedAt: "2026.11.10",
     embedXPost: true
@@ -177,7 +523,7 @@ export const news: NewsItem[] = [
   {
     date: "2026.10.23",
     label: "X",
-    text: "『Golden & Glass』新曲を含む全12曲🎶 キャストの歌とダンスを劇場・配信で。応援コンテンツの歌唱映像を販売中（期限なし･寄り撮影）。添付映像は元投稿へ。#ゆかマリリン",
+    text: "『Golden & Glass』新曲を含む全12曲🎶 キャストの歌とダンスを劇場・配信で。当時は応援コンテンツの歌唱映像を販売中（期限なし･寄り撮影）。添付映像は元投稿へ。#ゆかマリリン",
     url: "https://x.com/yukako_produce/status/2113599620542824827",
     listedAt: "2026.10.24",
     embedXPost: true
@@ -208,7 +554,7 @@ export const news: NewsItem[] = [
   {
     date: "2026.10.15",
     label: "公演HP",
-    text: "『Golden & Glass』🌹 作品の世界観・キャスト情報は公演HPへ。来場・配信チケット、応援コンテンツも受付中。#ゆかマリリン",
+    text: "『Golden & Glass』🌹 作品の世界観・キャスト情報は公演HPへ。10月15日に来場・配信チケット、応援コンテンツの受付がスタート（受付終了）。#ゆかマリリン",
     url: "https://yukamarilyn.hp.peraichi.com/",
     listedAt: "2026.10.15",
     siteUpdateId: "yukako-golden-glass-2026-11"

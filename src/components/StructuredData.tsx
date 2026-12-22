@@ -22,7 +22,7 @@ export function StructuredData({ events }: { events: ScheduleEvent[] }) {
         startDate: event.startAt,
         endDate: event.endAt ?? event.startAt,
         eventStatus: eventSchemaStatus(event),
-        eventAttendanceMode: event.venue
+        eventAttendanceMode: event.venue || event.category === "stage"
           ? "https://schema.org/OfflineEventAttendanceMode"
           : "https://schema.org/OnlineEventAttendanceMode",
         description: event.summary,

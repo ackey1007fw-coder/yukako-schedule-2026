@@ -1,4 +1,5 @@
 import { goldenGlassPostPhotos } from "./goldenGlassPhotos";
+import { winterPostPhotos } from "./winterPostPhotos";
 
 export type GalleryPhoto = {
   src: string;
@@ -14,7 +15,12 @@ const driveYukakoPhotos: GalleryPhoto[] = Array.from({ length: 118 }, (_, index)
   };
 });
 
+// 12/15の2枚目は食事の写真。投稿アーカイブでのみ掲載する。
+export const recentGalleryPhotos: GalleryPhoto[] = Object.entries(winterPostPhotos)
+  .flatMap(([id, images]) => id === "2132792744888463392" ? images.slice(0, 1) : images);
+
 export const galleryPhotos: GalleryPhoto[] = [
+  ...recentGalleryPhotos,
   ...goldenGlassPostPhotos["2113625367936373199"],
   ...goldenGlassPostPhotos["2113254122300575911"].slice(0, 3),
   {
@@ -115,8 +121,8 @@ export const galleryUpdate: {
   note: string;
   url: string;
 } = {
-  date: "2026.10.1",
+  date: "2026.12.20",
   platform: "X",
-  note: "「10月もよろしくね☺️🍁」——海辺のポートレート写真を追加",
-  url: "https://x.com/mokoopy/status/2105673651819598269"
+  note: "『Golden & Glass』のオフショットとショートヘアの近影、計23枚を追加",
+  url: "https://x.com/mokoopy/status/2134621663677583682"
 };

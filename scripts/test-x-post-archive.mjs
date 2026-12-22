@@ -42,6 +42,19 @@ assert.doesNotMatch(goldenPost.title, /販売期限|視聴期限/, "原文で特
 assert.equal(goldenPost.embedXPost, true, "添付動画はX公式埋め込みで表示すること");
 assert.deepEqual(goldenPost.images, [], "動画や引用先の写真を複製・流用しないこと");
 
+const winterPosts = xArchivePosts.filter(post =>
+  post.images.some(image => image.src.includes("/yukako-2026-nov-dec/"))
+);
+assert.equal(winterPosts.length, 12);
+assert.equal(winterPosts.flatMap(post => post.images).length, 24);
+assert.ok(winterPosts.every(post => post.account === "mokoopy" && post.embedXPost));
+const finalPost = xArchivePosts.find(post => post.id === "mokoopy:2134621663677583682");
+assert.equal(finalPost.date, "2026.12.20");
+assert.equal(finalPost.images.length, 3);
+assert.match(finalPost.title, /配信は12月20日で終了/);
+assert.equal(xArchivePosts.find(post => post.id === "mokoopy:2132792744888463392").images.length, 2);
+assert.ok(xArchivePosts.some(post => post.id === "mokoopy:2105673651819598269"), "前回のギャラリー更新も残す");
+
 const missing = [];
 for (const post of xArchivePosts) {
   assert.match(post.sourceUrl, /^https:\/\/x\.com\/(mokoopy|yukako_produce)\/status\/\d+$/);

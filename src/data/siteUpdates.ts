@@ -1,4 +1,5 @@
 import { goldenGlassPostPhotos } from "./goldenGlassPhotos";
+import { winterPostPhotos } from "./winterPostPhotos";
 import { gojetFeatureUpdates } from "./gojetFeatureUpdates";
 import { news } from "./news";
 import { galleryUpdate } from "./photos";
@@ -365,6 +366,8 @@ const standaloneUpdatesAll: SiteUpdate[] = [
 // ギャラリー自体の New 表示は photos.ts の galleryUpdate が担う。
 const standaloneUpdates: SiteUpdate[] = standaloneUpdatesAll.filter((update) => {
   if (update.id !== "gallery-update") return true;
+  const url = update.sourceUrl && normalizeUrl(update.sourceUrl);
+  if (url && news.some((item) => item.date === update.date && normalizeUrl(item.url) === url)) return false;
   return !standaloneUpdatesAll.some((other) => {
     if (other.id === "gallery-update") return false;
     if (!other.date.startsWith(update.date.split(" ")[0])) return false;
@@ -416,6 +419,17 @@ const standaloneCoversNews = (item: (typeof news)[number]) =>
 
 // 本文・投稿日は news を正本にし、告知を読むための補足だけを元投稿URLで結び付ける。
 const newsContext: Partial<Record<string, Pick<SiteUpdate, "summary" | "additionalSource" | "image" | "imageLayout" | "anchor">>> = {
+  "https://x.com/mokoopy/status/2134621663677583682": {
+    image: winterPostPhotos["2134621663677583682"][0],
+    imageLayout: "contain",
+    anchor: "#gallery"
+  },
+  "https://x.com/mokoopy/status/2132792744888463392": {
+    image: winterPostPhotos["2132792744888463392"][0],
+    imageLayout: "contain",
+    anchor: "#gallery"
+  },
+  "https://x.com/mokoopy/status/2132412041894015049": { anchor: "#event-yukako-stage-2027-02-20" },
   "https://x.com/mokoopy/status/2113625367936373199": { image: goldenGlassPostPhotos["2113625367936373199"][0], imageLayout: "contain" },
   "https://x.com/mokoopy/status/2113254122300575911": { image: goldenGlassPostPhotos["2113254122300575911"][0], imageLayout: "contain" },
   "https://x.com/yukako_produce/status/2112484292324700222": {
@@ -435,7 +449,7 @@ const newsContext: Partial<Record<string, Pick<SiteUpdate, "summary" | "addition
     anchor: "#schedule"
   },
   "https://yukamarilyn.hp.peraichi.com/": {
-    summary: "公演HPと来場・配信チケット、応援コンテンツの申込先が公開。マリリン・モンロー生誕100周年を記念した再演を、優花子さんがプロデュース。C班のマリリン役で出演します。出演回はスケジュールへ。",
+    summary: "10月15日の公演HP公開と受付開始の記録。公演は11月30日、配信チケットでの視聴は12月20日に終了しました。",
     image: {
       src: "/images/yukako-golden-glass-poster-2026-10-10.jpg",
       alt: "赤い幕と金色の照明、白いドレス姿の人物を背景に、Golden & Glass、吉井優花子プロデュース、2026年11月26日〜30日の文字が入った告知フライヤー"
@@ -448,14 +462,14 @@ const newsContext: Partial<Record<string, Pick<SiteUpdate, "summary" | "addition
     }
   },
   "https://x.com/mokoopy/status/2103827646480355682": {
-    summary: "9/26の募集当時の案内。本番は 2026.11.26〜11.30（東京）。10/10に『Golden & Glass』として情報解禁。現在の公演情報・申込先は出演予定へ。",
+    summary: "9/26の募集当時の案内。本番は 2026.11.26〜11.30（東京）。10/10に『Golden & Glass』として情報解禁。11月30日に終演しました。",
     additionalSource: {
       url: "https://x.com/mokoopy/status/2099829333292675102",
       label: "出演者募集の元投稿"
     }
   },
   "https://x.com/mokoopy/status/2099829333292675102": {
-    summary: "9/15時点で、タイトル・会場・開演は未発表。応募条件の詳細は当時の元投稿へ。10/10に『Golden & Glass』として情報解禁。現在の公演情報・申込先は出演予定へ。",
+    summary: "9/15時点で、タイトル・会場・開演は未発表。応募条件の詳細は当時の元投稿へ。10/10に『Golden & Glass』として情報解禁。11月30日に終演しました。",
     additionalSource: {
       url: "https://x.com/yukako_produce/status/2099831161489084736",
       label: "プロデュースアカウントの告知"

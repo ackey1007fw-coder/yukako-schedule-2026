@@ -15,6 +15,20 @@ export type Highlight = {
 
 export const highlights: Highlight[] = [
   {
+    id: "golden-glass-2026-11",
+    year: "2026",
+    date: "2026年11月26日〜30日",
+    category: "舞台",
+    title: "ミュージカル『Golden & Glass』",
+    description: "Air Studio 両国でプロデュース第2弾。3班それぞれの演出で描いたマリリン・モンローの物語。優花子さんはC班でマリリンを演じ、11月30日の大千穐楽を迎えました。",
+    badge: "プロデュース・主演",
+    image: "/images/yukako-2026-nov-dec/yukako-2026-12-01-0042-02.jpg",
+    links: [
+      { label: "終演のご挨拶（本人X）", url: "https://x.com/mokoopy/status/2127428111629463628" },
+      { label: "C班のティザー映像（Instagram）", url: "https://www.instagram.com/reel/DgS3j8_y0Rh/" }
+    ]
+  },
+  {
     id: "yukajet-gojet-vol1-2026-07",
     year: "2026",
     date: "2026年7月",

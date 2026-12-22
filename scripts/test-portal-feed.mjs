@@ -134,6 +134,17 @@ const lateListedNews = newsItems.find(
 );
 assert.ok(lateListedNews, "late-listed source news must remain in the data");
 assert.equal(createNewsCandidate(lateListedNews)?.item.publishedAt, "2026-08-18T00:00:00+09:00");
+// 掲載日が同じ一括更新でも、6件のNEWS枠を元投稿日が新しいものから選ぶ。
+const backfill = Array.from({ length: 9 }, (_, index) => createNewsCandidate({
+  date: `2026.12.${index + 1}`,
+  listedAt: "2026.12.22",
+  label: "X",
+  text: `投稿${index + 1}`,
+  url: `https://example.com/post/${index + 1}`
+}));
+const selectedNews = selectFeedCandidates(backfill, "2026-12-22T00:00:00+09:00");
+assert.deepEqual(selectedNews.map(({ item }) => item.title), ["投稿9", "投稿8", "投稿7", "投稿6", "投稿5", "投稿4"]);
+assert.ok(selectedNews.every(({ item }) => item.publishedAt === "2026-12-22T00:00:00+09:00"));
 const castingNews = newsItems.find(
   (item) => item.url === "https://x.com/mokoopy/status/2099829333292675102"
 );

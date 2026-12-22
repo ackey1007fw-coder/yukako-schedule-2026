@@ -4,6 +4,7 @@ import {
   gojetTimetable,
   type GojetTimetableDay
 } from "../data/gojetTimetable";
+import { streamSchedule, type StreamSlot } from "../data/streamSchedule";
 import type { ScheduleEvent } from "../types";
 import { FinaleBadge } from "./FinaleBadge";
 
@@ -27,16 +28,18 @@ const getYukakoAppearances = (day?: GojetTimetableDay) =>
 const Panel = ({
   eyebrow,
   event,
+  stream,
   empty,
   Icon
 }: {
   eyebrow: string;
   event?: ScheduleEvent;
+  stream?: StreamSlot;
   empty: string;
   Icon: typeof CalendarDays;
 }) => (
   <a
-    href={event ? `#event-${event.id}` : "#schedule"}
+    href={stream ? "#showroom" : event ? `#event-${event.id}` : "#schedule"}
     className="yukako-card yukako-lift flex min-w-0 gap-4 border-rosefog/25 bg-white p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne sm:p-5"
   >
     <span className="grid h-11 w-11 shrink-0 place-items-center border border-champagne/45 bg-porcelain text-champagne">
@@ -47,8 +50,13 @@ const Panel = ({
         {eyebrow}
       </span>
       <strong className="mt-1 block font-display text-xl leading-tight text-ink">
-        {event?.shortTitle ?? empty}
+        {stream ? "SHOWROOM配信" : event?.shortTitle ?? empty}
       </strong>
+      {stream && (
+        <span className="mt-2 block text-sm font-bold text-ink/70">
+          {Number(stream.date.slice(5, 7))}月{Number(stream.date.slice(8))}日 {stream.time}〜 予定
+        </span>
+      )}
       {event && (
         <>
           <span className="mt-2 block text-sm font-bold text-ink/70">{event.displayDate}</span>
@@ -150,18 +158,28 @@ export function TodayNextPanel({ todayEvents, nextEvent, now = new Date() }: Tod
     );
   }
 
+  // 出演のない日でも、配信予定を「予定なし」と表示しない。
+  const streams = [...streamSchedule].sort((a, b) =>
+    (a.date + a.time).localeCompare(b.date + b.time)
+  );
+  const todayStream = streams.find(slot => slot.date === todayKey);
+  const nextStream = streams.find(slot => slot.date > todayKey);
+  const streamFirst = nextStream && (!nextEvent || nextStream.date < nextEvent.startAt.slice(0, 10));
+
   return (
     <section id="today" className="scroll-mt-32 bg-porcelain px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto grid max-w-7xl gap-3 sm:grid-cols-2">
         <Panel
           eyebrow={todayEvents.length > 1 ? `今日の予定 ${todayEvents.length}件` : "今日の予定"}
           event={todayEvents[0]}
+          stream={todayEvents.length ? undefined : todayStream}
           empty="今日は予定なし"
           Icon={CalendarClock}
         />
         <Panel
           eyebrow="次の予定"
-          event={nextEvent}
+          event={streamFirst ? undefined : nextEvent}
+          stream={streamFirst ? nextStream : undefined}
           empty="次回の出演は未定"
           Icon={CalendarDays}
         />

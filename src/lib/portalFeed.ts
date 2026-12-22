@@ -44,6 +44,8 @@ export type PortalFeedCandidate = {
   dedupeKeys: string[];
   /** 日付のみの公演最終日。選択専用で、公開する終演時刻ではない。 */
   selectionThroughDate?: string;
+  /** 同日にまとめて掲載したNEWSの並び順にだけ使う元投稿日。 */
+  sourceDate?: string;
   item: PortalFeedItem;
 };
 
@@ -147,6 +149,7 @@ const topicKey = (stableValue: string) =>
 
 const publishedNewestFirst = (a: PortalFeedCandidate, b: PortalFeedCandidate) =>
   Date.parse(b.item.publishedAt) - Date.parse(a.item.publishedAt) ||
+  Date.parse(b.sourceDate ?? b.item.publishedAt) - Date.parse(a.sourceDate ?? a.item.publishedAt) ||
   a.item.id.localeCompare(b.item.id);
 
 const sourceKey = (value: string | undefined) => {
@@ -176,6 +179,7 @@ export const createNewsCandidate = (item: NewsItem): PortalFeedCandidate | undef
 
   return {
     dataset: "news",
+    sourceDate: toJstIso(item.date),
     dedupeKeys: [
       ...(dedupeKey ? [dedupeKey] : [`news:${stableHash(stableMaterial)}`]),
       ...(item.siteUpdateId ? [`update:${item.siteUpdateId}`] : [])

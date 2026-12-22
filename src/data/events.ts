@@ -2,6 +2,25 @@ import type { ScheduleEvent } from "../types";
 
 export const events: ScheduleEvent[] = [
   {
+    id: "yukako-stage-2027-02-20",
+    title: "吉井優花子さん 舞台出演",
+    shortTitle: "舞台出演",
+    category: "stage",
+    listedAt: "2026-12-22",
+    // 本人の12/14の告知は日付のみ。出演回や会場を推定しない。
+    startAt: "2027-02-20",
+    endAt: "2027-02-20",
+    dates: ["2027-02-20"],
+    displayDate: "2027年2月20日（土）",
+    image: "/images/yukako-portrait.jpg",
+    summary: "優花子さんから「次回の舞台出演は2/20🦈🎶」。公演名・会場・出演回は続報を待ちましょう。",
+    badges: ["舞台", "日程のお知らせ"],
+    links: [
+      { label: "舞台出演のお知らせ（本人X）", url: "https://x.com/mokoopy/status/2132412041894015049", kind: "info" }
+    ],
+    isNextFocus: true
+  },
+  {
     id: "yukako-golden-glass-2026-11",
     title: "ミュージカル『Golden & Glass』",
     shortTitle: "Golden & Glass",
@@ -10,24 +29,22 @@ export const events: ScheduleEvent[] = [
     listedAt: "2026-10-15",
     // 本人が出演するC班の初回。公演全体は同日12:00のA班から。
     startAt: "2026-11-26T19:00:00+09:00",
-    // 公演最終日だけを保持する。終演時刻は未発表。
+    // 公演最終日。配信の視聴期限とは区別する。
     endAt: "2026-11-30",
     dates: ["2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30"],
-    displayDate: "2026年11月26日（木）〜30日（月）／公演HP公開・来場／配信チケット受付中",
+    displayDate: "2026年11月26日（木）〜30日（月）",
     venue: "Air Studio 両国（東京・両国）",
     image: "/images/yukako-golden-glass-poster-2026-10-10.jpg",
-    summary: "吉井優花子さんプロデュース第二弾、#ゆかマリリン。マリリン・モンロー生誕100周年を記念した再演。眠りから目覚めたマリリンが、バーで過去の人々と向き合う物語。新キャラクター・ダンサー・楽曲を追加。脚本・演出は多賀雅人さん。優花子さんはC班のマリリン・モンロー役。C班の開演は11/26（木）19:00、27（金）12:00、28（土）15:30、29（日）12:00、30（月）19:00。一般席4,700円、特典付き前方席6,000円、2回目以降500円引き。アーカイブ配信3,700円。来場・配信チケットと応援コンテンツは下のリンクから。",
-    badges: ["舞台", "プロデュース公演", "C班マリリン役", "#ゆかマリリン", "申込受付中"],
+    summary: "吉井優花子さんプロデュース第2弾。マリリン・モンロー生誕100周年を記念した再演で、優花子さんはC班のマリリン・モンロー役。眠りから目覚めたマリリンが、バーで過去の人々と向き合う物語です。脚本・演出は多賀雅人さん。C班は11/26（木）19:00、27（金）12:00、28（土）15:30、29（日）12:00、30（月）19:00の全5公演。配信チケットでの視聴は12月20日（日）23:59に終了しました。",
+    badges: ["舞台", "プロデュース公演", "C班マリリン役", "#ゆかマリリン", "配信終了"],
     links: [
       { label: "公演ホームページ", url: "https://yukamarilyn.hp.peraichi.com/", kind: "info" },
-      { label: "来場チケット", url: "https://forms.gle/2VimGm3T5ovuGXv28", kind: "ticket" },
-      { label: "配信チケット", url: "https://forms.gle/cgb2BP1GTUFnHo8j8", kind: "stream" },
-      { label: "応援コンテンツ", url: "https://forms.gle/3dX9Cr9TbBmgcXu59", kind: "support" },
+      { label: "終演のご挨拶（吉井優花子 X）", url: "https://x.com/mokoopy/status/2127428111629463628", kind: "sns" },
+      { label: "配信の視聴期限（プロデュース X）", url: "https://x.com/yukako_produce/status/2134289723380449373", kind: "sns" },
       { label: "情報解禁（プロデュース X）", url: "https://x.com/yukako_produce/status/2108875455629758737", kind: "sns" },
       { label: "出演案内・公演概要（吉井優花子 X）", url: "https://x.com/mokoopy/status/2108881564763635894", kind: "sns" }
     ],
-    isImportant: true,
-    isNextFocus: true
+    isImportant: true
   },
   {
     id: "miss-grand-japan-2026-final-mc",

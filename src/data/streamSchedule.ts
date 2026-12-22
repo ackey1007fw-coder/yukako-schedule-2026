@@ -5,9 +5,9 @@ export type StreamSlot = {
 };
 
 // 出典: https://www.showroom-live.com/api/room/next_live?room_id=347571
-// 2026-12-07 確認: {"epoch":1796646600,"text":"12/07 21:30"}（JST 21:30）。終了時刻・タイトルは未確認のため記載なし。
+// 2026-12-22 確認: {"epoch":1798110000,"text":"12/24 20:00"}（JST）
 export const streamSchedule: StreamSlot[] = [
-  { date: "2026-12-07", time: "21:30" }
+  { date: "2026-12-24", time: "20:00" }
 ];
 
 export type SpecialStream = {
