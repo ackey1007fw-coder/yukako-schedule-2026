@@ -123,6 +123,6 @@ export const galleryUpdate: {
 } = {
   date: "2026.12.26",
   platform: "X",
-  note: "雪の秋田で、白いダウンコート姿の優花子さん。写真を1枚追加",
+  note: "雪の秋田とクリスマスツリーの前で。白いコート姿の優花子さんの写真を2枚追加",
   url: "https://x.com/mokoopy/status/2136828337129750821"
 };

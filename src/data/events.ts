@@ -7,15 +7,16 @@ export const events: ScheduleEvent[] = [
     shortTitle: "舞台出演",
     category: "stage",
     listedAt: "2026-12-22",
-    // 本人の12/14の告知は日付のみ。出演回や会場を推定しない。
+    // 本人の12/14・12/24の案内で確認できた日程。出演回や会場を推定しない。
     startAt: "2027-02-20",
     endAt: "2027-02-20",
     dates: ["2027-02-20"],
     displayDate: "2027年2月20日（土）",
     image: "/images/yukako-portrait.jpg",
-    summary: "優花子さんから「次回の舞台出演は2/20🦈🎶」。公演名・会場・出演回は続報を待ちましょう。",
+    summary: "2月20日の舞台に向けて、優花子さんから「ラスト出演、ぜひ観に来てね✨」。公演名・会場・出演回は続報を待ちましょう。",
     badges: ["舞台", "日程のお知らせ"],
     links: [
+      { label: "12/24のご案内（本人X）", url: "https://x.com/mokoopy/status/2136064275471016011", kind: "info" },
       { label: "舞台出演のお知らせ（本人X）", url: "https://x.com/mokoopy/status/2132412041894015049", kind: "info" }
     ],
     isNextFocus: true

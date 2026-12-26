@@ -23,6 +23,30 @@ export const news: NewsItem[] = [
     embedXPost: true
   },
   {
+    date: "2026.12.25",
+    label: "X",
+    text: "赤い衣装でメリークリスマス🎄 優花子さんがSHOWROOMで過ごしたひととき。届いたプレゼントは年末年始の配信で開けるそうです🎁",
+    url: "https://x.com/mokoopy/status/2136437376369176910",
+    listedAt: "2026.12.27"
+  },
+  {
+    date: "2026.12.24",
+    label: "X",
+    text: "クリスマスイブは21時までSHOWROOMで🎄 優花子さんから、来年2月20日（土）の舞台へのお誘いも。",
+    url: "https://x.com/mokoopy/status/2136064275471016011",
+    listedAt: "2026.12.27",
+    siteUpdateId: "yukako-stage-2027-02-20",
+    embedXPost: true
+  },
+  {
+    date: "2026.12.22",
+    label: "X",
+    text: "「雪国出身チート」が効かないほど寒い日も。ファンから贈られた白いコートにすっぽり、クリスマスツリーの前で一枚🎄",
+    url: "https://x.com/mokoopy/status/2135344490051416335",
+    listedAt: "2026.12.27",
+    embedXPost: true
+  },
+  {
     date: "2026.12.20",
     label: "X",
     text: "『Golden & Glass』の配信は12月20日で終了。優花子さんと共演者のオフショットを添えて、感想は #ゆかマリリン へ🌹",
@@ -449,6 +473,20 @@ export const news: NewsItem[] = [
     embedXPost: true
   },
   {
+    date: "2026.11.7",
+    label: "Instagram",
+    text: "西武秋田店とのコラボ第3弾は、M・A・Cのリップ。優花子さんが試した色と、重ね塗りで変わる仕上がりをリールで。",
+    url: "https://www.instagram.com/reel/DfbwFUxvTvu/",
+    listedAt: "2026.12.27"
+  },
+  {
+    date: "2026.11.6",
+    label: "Instagram",
+    text: "西武秋田店とのコラボ第2弾。優花子さんのイチオシは、金香木と白い花々が香るコスメデコルテの「AQ オードパルファン」。",
+    url: "https://www.instagram.com/reel/DfZJskpJHOq/",
+    listedAt: "2026.12.27"
+  },
+  {
     date: "2026.11.5",
     label: "X",
     text: "マリリン・モンローがモチーフのオリジナルミュージカル『Golden & Glass』🎶 11/26〜30・配信あり。#ゆかマリリン",
@@ -457,12 +495,26 @@ export const news: NewsItem[] = [
     embedXPost: true
   },
   {
+    date: "2026.11.4",
+    label: "Instagram",
+    text: "西武秋田店とのコラボ第1弾は、秋田初登場の「サベ マソン」。優花子さんがパリ生まれのフレグランスを紹介。",
+    url: "https://www.instagram.com/reel/DfUCJyqptAk/",
+    listedAt: "2026.12.27"
+  },
+  {
     date: "2026.11.3",
     label: "X",
     text: "芝居稽古スタート🔥 マリリン役として突き詰める。11/26〜11/30、Air Studio両国。#ゆかマリリン",
     url: "https://x.com/mokoopy/status/2117607799660364205",
     listedAt: "2026.11.10",
     embedXPost: true
+  },
+  {
+    date: "2026.11.3",
+    label: "Instagram",
+    text: "西武秋田店と優花子さんが初コラボ💐 コスメティック＆ビューティーフェスティバルで選んだイチオシのアイテムは？",
+    url: "https://www.instagram.com/p/DfQ8yGwCXlV/",
+    listedAt: "2026.12.27"
   },
   {
     date: "2026.11.2",
@@ -602,6 +654,13 @@ export const news: NewsItem[] = [
     listedAt: "2026.9.26"
   },
   {
+    date: "2026.9.23",
+    label: "Instagram",
+    text: "温泉や銭湯で、性別による入浴の区分をどう考える？ MGJ NEXTのリールに、TaTaさんと優花子さんが出演。",
+    url: "https://www.instagram.com/reel/DdoC9_hSB-j/",
+    listedAt: "2026.12.27"
+  },
+  {
     date: "2026.9.22",
     label: "X",
     text: "「全然思うままにできてない🥹」——#ゆかJET の投稿について、想いは大きいけれど、丁寧に進めるには時間がかかると綴る。",
@@ -643,6 +702,13 @@ export const news: NewsItem[] = [
     text:
       "MISS GRAND JAPAN 2025日本大会から1年。思いやりの心を評価された「MISS PEACE」と、その経験や仲間との出会いが今の活力になっていることを振り返っています。",
     url: "https://x.com/mokoopy/status/2098071506643480765"
+  },
+  {
+    date: "2026.9.11",
+    label: "Instagram",
+    text: "ミス・グランド・ジャパン2025の戴冠から1年。王冠の引き継ぎを振り返るリールに、優花子さんからの言葉も。",
+    url: "https://www.instagram.com/reel/DdHHrRnBSg8/",
+    listedAt: "2026.12.27"
   },
   {
     date: "2026.9.10",
@@ -745,6 +811,13 @@ export const news: NewsItem[] = [
     label: "X",
     text: "「今年の日本大会も盛り上げていくぞ🔥」——8/10（月）16:00、MISS GRAND JAPAN & MR GAY JAPAN 2026 FINAL。吉井優花子さんが日本語MCとしてヒューリックホール東京のステージへ。",
     url: "https://x.com/mokoopy/status/2086075435927138676"
+  },
+  {
+    date: "2026.8.9",
+    label: "Instagram",
+    text: "「888の日」にちなんだ、優花子さんの大笑いリール😆 船旅の思い出と、これからも周りの人と一緒に笑っていたいという思いを添えて。",
+    url: "https://www.instagram.com/reel/DbyLRaQBpjG/",
+    listedAt: "2026.12.27"
   },
   {
     date: "2026.8.4",
@@ -860,6 +933,13 @@ export const news: NewsItem[] = [
     label: "Instagram",
     text: "『かわええのう、龍馬くん』の振り返り。大量の龍馬のセリフから好きな3選、B班の龍馬とC班のおりょう、そして初のアソシエイト・プロデューサーで大切にしたこと。",
     url: "https://www.instagram.com/p/DYeSf_aGe1T/"
+  },
+  {
+    date: "2026.3.14",
+    label: "Instagram",
+    text: "俳優、モデル、司会、リポーター。優花子さんの自己紹介には、お芝居のほかにバスケや習字、お菓子作りなどの特技も。",
+    url: "https://www.instagram.com/p/DV3Ms8Okt_E/",
+    listedAt: "2026.12.27"
   },
   {
     date: "2026.1.18",

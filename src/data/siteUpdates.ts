@@ -424,6 +424,12 @@ const newsContext: Partial<Record<string, Pick<SiteUpdate, "summary" | "addition
     imageLayout: "contain",
     anchor: "#gallery"
   },
+  "https://x.com/mokoopy/status/2136064275471016011": { anchor: "#event-yukako-stage-2027-02-20" },
+  "https://x.com/mokoopy/status/2135344490051416335": {
+    image: winterPostPhotos["2135344490051416335"][0],
+    imageLayout: "contain",
+    anchor: "#gallery"
+  },
   "https://x.com/mokoopy/status/2134621663677583682": {
     image: winterPostPhotos["2134621663677583682"][0],
     imageLayout: "contain",
