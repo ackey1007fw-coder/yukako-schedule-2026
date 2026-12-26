@@ -121,8 +121,8 @@ export const galleryUpdate: {
   note: string;
   url: string;
 } = {
-  date: "2026.12.20",
+  date: "2026.12.26",
   platform: "X",
-  note: "『Golden & Glass』のオフショットとショートヘアの近影、計23枚を追加",
-  url: "https://x.com/mokoopy/status/2134621663677583682"
+  note: "雪の秋田で、白いダウンコート姿の優花子さん。写真を1枚追加",
+  url: "https://x.com/mokoopy/status/2136828337129750821"
 };
