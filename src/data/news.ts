@@ -17,7 +17,7 @@ export const news: NewsItem[] = [
   {
     date: "2026.12.26",
     label: "X",
-    text: "12月26日（土）23:15｜吉井優花子さんのXを読む",
+    text: "「ただいま〜🌼」優花子さんが帰ってきた秋田には、ふわふわの雪が積もっていました❄️",
     url: "https://x.com/mokoopy/status/2136828337129750821",
     listedAt: "2026.12.27",
     embedXPost: true
