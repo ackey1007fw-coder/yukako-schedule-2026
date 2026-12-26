@@ -15,6 +15,14 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    date: "2026.12.26",
+    label: "X",
+    text: "12月26日（土）23:15｜吉井優花子さんのXを読む",
+    url: "https://x.com/mokoopy/status/2136828337129750821",
+    listedAt: "2026.12.27",
+    embedXPost: true
+  },
+  {
     date: "2026.12.20",
     label: "X",
     text: "『Golden & Glass』の配信は12月20日で終了。優花子さんと共演者のオフショットを添えて、感想は #ゆかマリリン へ🌹",
