@@ -1581,9 +1581,10 @@ try {
     "角館セクションに緑の中で微笑む写真が無い"
   );
   const { galleryPhotos, recentGalleryPhotos } = await server.ssrLoadModule("/src/data/photos.ts");
-  assert.equal(recentGalleryPhotos.length, 23);
+  assert.equal(recentGalleryPhotos.length, 24);
+  assert.equal(galleryPhotos[0].src, "/images/yukako-2026-nov-dec/yukako-2026-12-26-2315-01.jpg");
   assert.deepEqual(galleryPhotos.slice(0, recentGalleryPhotos.length), recentGalleryPhotos);
-  assert.equal(new Set(recentGalleryPhotos.map(photo => photo.src)).size, 23);
+  assert.equal(new Set(recentGalleryPhotos.map(photo => photo.src)).size, 24);
   assert.ok(!galleryPhotos.some(photo => photo.src.endsWith("12-15-1959-02.jpg")), "朝食写真は投稿内だけに載せる");
   const previousGalleryPhotos = galleryPhotos.slice(recentGalleryPhotos.length);
   assert.deepEqual(previousGalleryPhotos.slice(0, 4).map(photo => photo.src), [

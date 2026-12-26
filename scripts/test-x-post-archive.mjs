@@ -45,8 +45,11 @@ assert.deepEqual(goldenPost.images, [], "動画や引用先の写真を複製・
 const winterPosts = xArchivePosts.filter(post =>
   post.images.some(image => image.src.includes("/yukako-2026-nov-dec/"))
 );
-assert.equal(winterPosts.length, 12);
-assert.equal(winterPosts.flatMap(post => post.images).length, 24);
+assert.equal(winterPosts.length, 13);
+const snowPost = winterPosts.find(post => post.id === "mokoopy:2136828337129750821");
+assert.equal(snowPost.date, "2026.12.26");
+assert.deepEqual(snowPost.images.map(image => image.src), ["/images/yukako-2026-nov-dec/yukako-2026-12-26-2315-01.jpg"]);
+assert.equal(winterPosts.flatMap(post => post.images).length, 25);
 assert.ok(winterPosts.every(post => post.account === "mokoopy" && post.embedXPost));
 const finalPost = xArchivePosts.find(post => post.id === "mokoopy:2134621663677583682");
 assert.equal(finalPost.date, "2026.12.20");

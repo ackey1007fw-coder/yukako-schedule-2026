@@ -419,6 +419,11 @@ const standaloneCoversNews = (item: (typeof news)[number]) =>
 
 // 本文・投稿日は news を正本にし、告知を読むための補足だけを元投稿URLで結び付ける。
 const newsContext: Partial<Record<string, Pick<SiteUpdate, "summary" | "additionalSource" | "image" | "imageLayout" | "anchor">>> = {
+  "https://x.com/mokoopy/status/2136828337129750821": {
+    image: winterPostPhotos["2136828337129750821"][0],
+    imageLayout: "contain",
+    anchor: "#gallery"
+  },
   "https://x.com/mokoopy/status/2134621663677583682": {
     image: winterPostPhotos["2134621663677583682"][0],
     imageLayout: "contain",

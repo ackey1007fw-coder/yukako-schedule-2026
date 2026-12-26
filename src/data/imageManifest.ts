@@ -488,6 +488,7 @@ export const imageManifest = {
   "/images/yukako-2026-nov-dec/yukako-2026-12-20-2107-01.jpg": {"width":1538,"height":2048,"widths":[360,480,720,960,1280,1538]},
   "/images/yukako-2026-nov-dec/yukako-2026-12-20-2107-02.jpg": {"width":2048,"height":1509,"widths":[360,480,720,960,1280,1600,2048]},
   "/images/yukako-2026-nov-dec/yukako-2026-12-20-2107-03.jpg": {"width":1477,"height":1065,"widths":[360,480,720,960,1280,1477]},
+  "/images/yukako-2026-nov-dec/yukako-2026-12-26-2315-01.jpg": {"width":1536,"height":2048,"widths":[360,480,720,960,1280,1536]},
   "/images/yukako-aipaku-akita-reel-poster-2026-08-24.jpg": {"width":720,"height":1280,"widths":[360,480,720]},
   "/images/yukako-akita-inu-shinchan-2026-09-02.jpg": {"width":1536,"height":2048,"widths":[360,480,720,960,1280,1536]},
   "/images/yukako-babyshark-character.jpg": {"width":1600,"height":2048,"widths":[360,480,720,960,1280,1600]},
