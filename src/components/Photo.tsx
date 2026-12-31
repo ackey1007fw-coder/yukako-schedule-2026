@@ -29,7 +29,7 @@ export function Photo({
           loading={loading}
           decoding="async"
           referrerPolicy="no-referrer"
-          className={`absolute inset-0 h-full w-full object-cover ${imageClassName}`}
+          className={`absolute inset-0 h-full w-full object-contain ${imageClassName}`}
           onError={() => setFailed(true)}
         />
       )}

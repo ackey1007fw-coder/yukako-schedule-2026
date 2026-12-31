@@ -8,6 +8,7 @@ import {
   Sparkles,
   Ticket
 } from "lucide-react";
+import { audienceReports } from "../data/audienceReports";
 import { gojetStreamingTicketUrl } from "../data/gojetTimetable";
 import {
   isGojetStreamingOrderClosed,
@@ -270,10 +271,12 @@ export function GojetFinaleReportSection({ now }: GojetFinaleReportSectionProps)
                 続けて見る
               </p>
               <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a href="#audience-reports" className="yukako-button yukako-button-soft min-h-11 px-4 py-2.5 text-sm">
-                  <ArrowDownRight className="h-4 w-4 text-champagneInk" aria-hidden="true" />
-                  観劇レポートへ
-                </a>
+                {audienceReports.some((entry) => entry.published) && (
+                  <a href="#audience-reports" className="yukako-button yukako-button-soft min-h-11 px-4 py-2.5 text-sm">
+                    <ArrowDownRight className="h-4 w-4 text-champagneInk" aria-hidden="true" />
+                    観劇レポートへ
+                  </a>
+                )}
                 <a href="#gojet-cast-voice" className="yukako-button yukako-button-soft min-h-11 px-4 py-2.5 text-sm">
                   <ArrowDownRight className="h-4 w-4 text-champagneInk" aria-hidden="true" />
                   キャストの声へ

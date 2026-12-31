@@ -9,11 +9,12 @@ import type { SocialLink } from "../types";
 // セクションリンクは "#updates" ではなく "/#updates"（どのページからでもホームの該当セクションへ飛べる。
 // ホーム上ではパスが同じなのでリロードせずスクロールだけが起きる）。
 const navItems = [
+  { label: "出演予定", href: "/#schedule", id: "schedule" },
+  { label: "新着", href: "/#updates", id: "updates" },
+  { label: "写真", href: "/#gallery", id: "gallery" },
+  { label: "活動記録", href: "/#highlights", id: "highlights" },
   { label: "配信", href: "/#stream-recaps", id: "stream-recaps" },
-  { label: "最新情報", href: "/#updates", id: "updates" },
-  { label: "スケジュール", href: "/#schedule", id: "schedule" },
   { label: "#ゆかJET", href: "/#next", id: "next" },
-  { label: "これまでの歩み", href: "/#highlights", id: "highlights" },
   { label: "アーカイブ", href: "/archive", id: "archive" },
   { label: "プロフィール", href: "/#profile", id: "profile" },
   { label: "SNS", href: "/#links", id: "links" }
@@ -82,7 +83,7 @@ export function SiteHeader({ socialLinks, hasQuickNav = false }: SiteHeaderProps
     >
       <div className="mx-auto flex h-16 w-full min-w-0 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <a href="/#top" className="flex min-w-0 items-center gap-3 text-ink">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-champagne/60 bg-ink text-champagne">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-champagne/60 bg-rosefog text-porcelain">
             <Mic2 className="h-4 w-4" aria-hidden="true" />
           </span>
           <span className="min-w-0">
@@ -90,7 +91,7 @@ export function SiteHeader({ socialLinks, hasQuickNav = false }: SiteHeaderProps
               Yoshii Yukako
             </span>
             <span className="mt-1 block text-[11px] font-semibold text-ink/55">
-              Actor / Akita / Stage
+              Fan-made Portal
             </span>
           </span>
         </a>
@@ -117,17 +118,16 @@ export function SiteHeader({ socialLinks, hasQuickNav = false }: SiteHeaderProps
             href={showroom.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="yukako-button yukako-button-gold min-h-10 shrink-0 rounded-full px-3 text-xs sm:min-h-11 sm:px-4 sm:text-sm"
+            className="yukako-button bg-rosefog text-porcelain hover:bg-ink min-h-10 shrink-0 rounded-full px-3 text-xs sm:min-h-11 sm:px-4 sm:text-sm"
           >
-            <span className="hidden min-[430px]:inline">SHOWROOM</span>
-            <span className="min-[430px]:hidden">SR</span>
+            SHOWROOM
           </a>
         ) : socialLinks[0] && (
           <a
             href={socialLinks[0].url}
             target="_blank"
             rel="noopener noreferrer"
-            className="yukako-button yukako-button-gold min-h-10 shrink-0 rounded-full px-3 text-xs sm:min-h-11 sm:px-4 sm:text-sm"
+            className="yukako-button bg-rosefog text-porcelain hover:bg-ink min-h-10 shrink-0 rounded-full px-3 text-xs sm:min-h-11 sm:px-4 sm:text-sm"
           >
             {socialLinks[0].label}
           </a>

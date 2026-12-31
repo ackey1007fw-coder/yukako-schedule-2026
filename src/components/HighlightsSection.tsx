@@ -14,14 +14,14 @@ const isProduceItem = (title: string, description: string) =>
   title.includes("#ゆかJET") || description.includes("プロデュース");
 
 export function HighlightsSection() {
-  const [showPastYears, setShowPastYears] = useState(false);
+  const [yearFilter, setYearFilter] = useState(years[0]);
 
   if (sortedHighlights.length === 0) {
     return null;
   }
 
-  const visibleYears = showPastYears ? years : years.slice(0, 1);
-  const remainingYears = Math.max(years.length - 1, 0);
+  const showPastYears = yearFilter === "all";
+  const visibleYears = showPastYears ? years : [yearFilter];
 
   return (
     <section id="highlights" className="scroll-mt-32 bg-porcelain py-16 sm:py-24">
@@ -29,9 +29,24 @@ export function HighlightsSection() {
         <ActHeader
           act={3}
           eyebrow="Highlights"
-          title="これまでの歩み"
-          copy="女優・舞台人・プロデューサーとしての歩みを、年ごとのタイムラインで振り返ります。"
+          title="活動記録"
+          copy="舞台、映像、そしてプロデュース。年ごとにたどる優花子さんの歩み。"
         />
+
+        <div role="group" aria-label="活動記録の年を選ぶ" className="mb-8 flex flex-wrap gap-2">
+          {[...years, "all"].map((year) => (
+            <button
+              key={year}
+              type="button"
+              aria-pressed={yearFilter === year}
+              aria-controls="highlights-timeline"
+              onClick={() => setYearFilter(year)}
+              className="min-h-11 border border-rosefog/30 bg-white px-3 text-sm font-bold text-rosefog hover:border-rosefog aria-pressed:bg-rosefog aria-pressed:text-white"
+            >
+              {year === "all" ? "すべて" : `${year}年`}
+            </button>
+          ))}
+        </div>
 
         <div
           id="highlights-timeline"
@@ -162,11 +177,14 @@ export function HighlightsSection() {
           })}
         </div>
 
-        {remainingYears > 0 && (
+        {years.length > 1 && (
           <div className="mt-8 flex justify-center">
             <button
               type="button"
-              onClick={() => setShowPastYears((current) => !current)}
+              onClick={() => {
+                setYearFilter(showPastYears ? years[0] : "all");
+                document.getElementById("highlights")?.scrollIntoView();
+              }}
               className="yukako-button min-h-12 border border-rosefog/35 bg-white px-5 py-3 text-sm font-black text-ink transition hover:border-champagne"
               aria-expanded={showPastYears}
               aria-controls="highlights-timeline"
@@ -178,7 +196,7 @@ export function HighlightsSection() {
               )}
               {showPastYears
                 ? "最新年だけ表示"
-                : `過去の年を見る（残り${remainingYears}年）`}
+                : `すべての年を見る（全${years.length}年）`}
             </button>
           </div>
         )}
