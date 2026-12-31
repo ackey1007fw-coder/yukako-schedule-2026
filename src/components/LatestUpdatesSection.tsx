@@ -9,7 +9,8 @@ import {
 import { getResponsiveImageProps } from "../lib/responsiveImage";
 import { SectionHeader } from "./SectionHeader";
 import { XPostEmbed } from "./XPostEmbed";
-import { getXArchiveIdentity, xArchivePosts } from "../data/xPostArchive";
+import { getXArchiveIdentity, xArchivePosts, type XArchivePost } from "../data/xPostArchive";
+import { PhotoLightbox } from "./PhotoLightbox";
 
 const FEATURED_COUNT = 3;
 const ALL_CATEGORIES = "すべて";
@@ -73,6 +74,7 @@ export function LatestUpdatesSection({ updates = siteUpdates }: LatestUpdatesSec
   const [showAll, setShowAll] = useState(false);
   const [category, setCategory] = useState(ALL_CATEGORIES);
   const [embeddedPosts, setEmbeddedPosts] = useState<Set<string>>(new Set());
+  const [photoPost, setPhotoPost] = useState<XArchivePost | null>(null);
   // 元投稿と照合済みの本人写真だけを再利用する。新しい画像の取得・転載はしない。
   const recentPhotoPosts = xArchivePosts.filter((post) => post.account === "mokoopy" && post.images.length > 0).slice(0, 3);
 
@@ -109,16 +111,16 @@ export function LatestUpdatesSection({ updates = siteUpdates }: LatestUpdatesSec
               {recentPhotoPosts.map((post) => {
                 const photo = post.images[0];
                 return (
-                  <a key={post.id} href={post.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`${post.date}の写真の元投稿をXで見る`} className="min-w-0 rounded-md border border-rosefog/15 bg-white p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rosefog">
+                  <button key={post.id} type="button" onClick={() => setPhotoPost(post)} aria-label={`${post.date}の写真を拡大表示`} className="min-w-0 rounded-md border border-rosefog/15 bg-white p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rosefog">
                     <div className="flex aspect-square items-center justify-center overflow-hidden bg-porcelain">
                       <img {...getResponsiveImageProps(photo.src, "(min-width: 640px) 30vw, 45vw")} src={photo.src} alt={photo.alt} loading="lazy" decoding="async" className="block max-h-full max-w-full object-contain" />
                     </div>
                     <span className="block break-words px-1 py-1 text-center text-xs font-bold text-champagneInk">{post.date}</span>
-                  </a>
+                  </button>
                 );
               })}
             </div>
-            <p className="mt-2 text-xs leading-5 text-ink/65">本人の元投稿と一致する確認済み写真。写真をタップするとXの元投稿へ移動します。</p>
+            <p className="mt-2 text-xs leading-5 text-ink/65">本人の元投稿と一致する確認済み写真。タップで拡大できます。<a href="#x-posts" className="ml-2 font-bold text-rosefog underline underline-offset-4">X投稿・元投稿リンクを見る</a></p>
           </div>
         )}
 
@@ -353,6 +355,7 @@ export function LatestUpdatesSection({ updates = siteUpdates }: LatestUpdatesSec
           </>
         )}
       </div>
+      {photoPost && <PhotoLightbox photos={photoPost.images} index={0} label={`${photoPost.date}の写真`} onClose={() => setPhotoPost(null)} />}
     </section>
   );
 }
