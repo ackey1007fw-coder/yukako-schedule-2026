@@ -419,6 +419,7 @@ const standaloneCoversNews = (item: (typeof news)[number]) =>
 
 // 本文・投稿日は news を正本にし、告知を読むための補足だけを元投稿URLで結び付ける。
 const newsContext: Partial<Record<string, Pick<SiteUpdate, "summary" | "additionalSource" | "image" | "imageLayout" | "anchor">>> = {
+  "https://www.instagram.com/yoppy_777/p/Dhk11g4mayl/": { anchor: "#event-yukako-kakizome-2027-01-10" },
   "https://x.com/mokoopy/status/2136828337129750821": {
     image: winterPostPhotos["2136828337129750821"][0],
     imageLayout: "contain",
