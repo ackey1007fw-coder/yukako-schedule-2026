@@ -15,6 +15,7 @@ type PhotoLightboxProps = {
   index: number;
   onClose: () => void;
   label?: string;
+  sourceUrl?: string;
 };
 
 function wrapIndex(index: number, length: number) {
@@ -25,6 +26,7 @@ export function PhotoLightbox({
   photos,
   index,
   onClose,
+  sourceUrl,
   label = "フォトギャラリー"
 }: PhotoLightboxProps) {
   const [current, setCurrent] = useState(index);
@@ -64,6 +66,7 @@ export function PhotoLightbox({
         </p>
         <button
           type="button"
+          autoFocus
           onClick={onClose}
           className="grid h-11 w-11 place-items-center border border-white/20 bg-white/10 transition hover:bg-white/20"
           aria-label="閉じる"
@@ -102,6 +105,16 @@ export function PhotoLightbox({
       <p className="mx-auto w-full max-w-5xl text-center text-sm leading-6 text-white/75">
         {photo.caption ?? photo.alt}
       </p>
+      {sourceUrl && (
+        <a
+          href={sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mx-auto inline-flex min-h-11 items-center px-4 text-sm font-bold text-champagne underline underline-offset-4"
+        >
+          Xで元投稿を見る
+        </a>
+      )}
     </div>,
     document.body
   );

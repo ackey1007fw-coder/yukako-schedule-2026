@@ -1581,6 +1581,7 @@ try {
     "角館セクションに緑の中で微笑む写真が無い"
   );
   const { galleryPhotos, recentGalleryPhotos } = await server.ssrLoadModule("/src/data/photos.ts");
+  assert.ok(galleryPhotos.length >= 179, "既存のギャラリー写真を維持");
   assert.equal(recentGalleryPhotos.length, 25);
   assert.equal(galleryPhotos[1].src, "/images/yukako-2026-nov-dec/yukako-2026-12-22-2059-01.jpg");
   assert.equal(galleryPhotos[0].src, "/images/yukako-2026-nov-dec/yukako-2026-12-26-2315-01.jpg");
