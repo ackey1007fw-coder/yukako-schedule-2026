@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowDownRight, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
+import { ArrowDownRight, Camera, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 import {
   siteUpdates,
   sourceLinkLabel,
@@ -8,6 +8,8 @@ import {
 } from "../data/siteUpdates";
 import { getResponsiveImageProps } from "../lib/responsiveImage";
 import { SectionHeader } from "./SectionHeader";
+import { XPostEmbed } from "./XPostEmbed";
+import { getXArchiveIdentity, xArchivePosts } from "../data/xPostArchive";
 
 const FEATURED_COUNT = 3;
 const ALL_CATEGORIES = "すべて";
@@ -70,6 +72,9 @@ type LatestUpdatesSectionProps = { updates?: SiteUpdate[] };
 export function LatestUpdatesSection({ updates = siteUpdates }: LatestUpdatesSectionProps = {}) {
   const [showAll, setShowAll] = useState(false);
   const [category, setCategory] = useState(ALL_CATEGORIES);
+  const [embeddedPosts, setEmbeddedPosts] = useState<Set<string>>(new Set());
+  // 元投稿と照合済みの本人写真だけを再利用する。新しい画像の取得・転載はしない。
+  const recentPhotoPosts = xArchivePosts.filter((post) => post.account === "mokoopy" && post.images.length > 0).slice(0, 3);
 
   const featured = useMemo(() => pickFeatured(updates, FEATURED_COUNT), [updates]);
   const rest = useMemo(() => {
@@ -94,17 +99,41 @@ export function LatestUpdatesSection({ updates = siteUpdates }: LatestUpdatesSec
           copy="優花子さんのSNSから、舞台や日々のひとこま。"
         />
 
+        {recentPhotoPosts.length > 0 && (
+          <div className="mb-6 rounded-xl border border-rosefog/20 bg-porcelain p-3 sm:p-4">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="inline-flex items-center gap-2 text-sm font-black text-ink"><Camera className="h-4 w-4 text-rosefog" aria-hidden="true" />写真で見る最近の投稿</h3>
+              <a href="#gallery" className="inline-flex min-h-11 items-center text-sm font-bold text-rosefog underline underline-offset-4">写真ギャラリーへ</a>
+            </div>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+              {recentPhotoPosts.map((post) => {
+                const photo = post.images[0];
+                return (
+                  <a key={post.id} href={post.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`${post.date}の写真の元投稿をXで見る`} className="min-w-0 rounded-md border border-rosefog/15 bg-white p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rosefog">
+                    <div className="flex aspect-square items-center justify-center overflow-hidden bg-porcelain">
+                      <img {...getResponsiveImageProps(photo.src, "(min-width: 640px) 30vw, 45vw")} src={photo.src} alt={photo.alt} loading="lazy" decoding="async" className="block max-h-full max-w-full object-contain" />
+                    </div>
+                    <span className="block break-words px-1 py-1 text-center text-xs font-bold text-champagneInk">{post.date}</span>
+                  </a>
+                );
+              })}
+            </div>
+            <p className="mt-2 text-xs leading-5 text-ink/65">本人の元投稿と一致する確認済み写真。写真をタップするとXの元投稿へ移動します。</p>
+          </div>
+        )}
+
         <div className="grid gap-4 sm:grid-cols-3">
           {featured.map((update, index) => {
             const related = update.relatedId
               ? updates.find((item) => item.id === update.relatedId)
               : undefined;
             const detailAnchor = detailAnchorOf(update);
+            const officialX = getXArchiveIdentity(update.sourceUrl);
 
             return (
             <article
               key={update.id}
-              className="yukako-card flex flex-col overflow-hidden border-rosefog/15 bg-porcelain"
+              className="yukako-card flex min-w-0 flex-col overflow-hidden border-rosefog/15 bg-porcelain"
             >
               {update.image && (
                 <a
@@ -180,6 +209,16 @@ export function LatestUpdatesSection({ updates = siteUpdates }: LatestUpdatesSec
                       </span>
                     </span>
                   </a>
+                )}
+                {officialX?.account === "mokoopy" && !update.image && (
+                  <div className="mt-3 min-w-0 [&_iframe]:max-w-full">
+                    {embeddedPosts.has(update.id) ? (
+                      <XPostEmbed url={officialX.sourceUrl} label={`${update.date}の優花子さんのX投稿`} />
+                    ) : (
+                      <button type="button" onClick={() => setEmbeddedPosts((previous) => new Set([...previous, update.id]))} className="min-h-11 w-full rounded-lg border border-rosefog/30 bg-white px-3 py-2 text-sm font-bold text-rosefog hover:bg-rosefog/5">元投稿を表示（写真・動画も）</button>
+                    )}
+                    <p className="mt-1 text-xs leading-5 text-ink/60">Xの公式埋め込みです。表示できないときは下の元投稿リンクへ。</p>
+                  </div>
                 )}
                 <p className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-4 text-sm font-bold">
                   {detailAnchor && (
