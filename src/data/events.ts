@@ -2,6 +2,26 @@ import type { ScheduleEvent } from "../types";
 
 export const events: ScheduleEvent[] = [
   {
+    id: "yukako-kakizome-2027-01-10",
+    title: "第18回秋田県新春書初め席書大会（司会）",
+    shortTitle: "書初め席書大会（司会）",
+    category: "event",
+    listedAt: "2026-12-31",
+    // 主催者発表の大会時間。本人の司会時間とは区別する。
+    startAt: "2027-01-10T10:15:00+09:00",
+    endAt: "2027-01-10T13:00:00+09:00",
+    dates: ["2027-01-10"],
+    displayDate: "2027年1月10日（日）10:15〜13:00（大会時間）",
+    venue: "秋田県立武道館",
+    image: "/images/yukako-portrait.jpg",
+    summary: "秋田県立武道館で開かれる新春の書初め席書大会。優花子さんが司会を務めます。大会への参加申込は2026年12月23日（水）で終了しました。",
+    badges: ["司会", "秋田", "参加申込終了"],
+    links: [
+      { label: "大会要項（秋田魁新報社）", url: "https://www.sakigake.jp/events/info/20261129EV0001/", kind: "info" },
+      { label: "司会のお知らせ（本人Instagram）", url: "https://www.instagram.com/yoppy_777/p/Dhk11g4mayl/", kind: "sns" }
+    ]
+  },
+  {
     id: "yukako-stage-2027-02-20",
     title: "吉井優花子さん 舞台出演",
     shortTitle: "舞台出演",

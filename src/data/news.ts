@@ -15,6 +15,29 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    date: "2026.12.30",
+    label: "Instagram",
+    text: "1月10日（日）、秋田県新春書初め席書大会で優花子さんが司会を務めます。会場は秋田県立武道館です。",
+    url: "https://www.instagram.com/yoppy_777/p/Dhk11g4mayl/",
+    listedAt: "2026.12.31",
+    siteUpdateId: "yukako-kakizome-2027-01-10"
+  },
+  {
+    date: "2026.12.30",
+    label: "X",
+    text: "年末の西武秋田店へ。優花子さんが宣伝モデルを務めたコスメティック＆ビューティーフェスティバルを、当時の写真と動画で振り返りました💄",
+    url: "https://x.com/mokoopy/status/2138259537098641425",
+    listedAt: "2026.12.31"
+  },
+  {
+    date: "2026.12.29",
+    label: "X",
+    text: "夢の中では『Golden & Glass』C班にもう1公演。優花子さんが年の瀬に思い出した #ゆかマリリン 🌹",
+    url: "https://x.com/mokoopy/status/2137915417008197836",
+    listedAt: "2026.12.31",
+    embedXPost: true
+  },
+  {
     date: "2026.12.26",
     label: "X",
     text: "「ただいま〜🌼」優花子さんが帰ってきた秋田には、ふわふわの雪が積もっていました❄️",
