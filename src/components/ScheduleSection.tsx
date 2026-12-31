@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { EventCategory, ScheduleEvent } from "../types";
 import { CalendarClock, ChevronDown, Search, SlidersHorizontal, Star } from "lucide-react";
+import { scrollToSection } from "../lib/scrollToSection";
 import { ActHeader } from "./ActHeader";
 import { CalendarView } from "./CalendarView";
 import { EventCard } from "./EventCard";
@@ -95,6 +96,27 @@ export function ScheduleSection({
         ? "month"
         : "next";
   const [activeTab, setActiveTab] = useState<ScheduleTab>(initialTab);
+
+  // 終演後も、新着・カレンダー・共有URLから同じ予定の記録を開けるようにする。
+  useEffect(() => {
+    let frame = 0;
+    const revealPastEvent = () => {
+      const id = window.location.hash.slice(1);
+      if (!pastEvents.some((event) => id === `event-${event.id}`) || document.getElementById(id)) return;
+      setActiveTab("archive");
+      setQuery("");
+      setCategoryFilter("all");
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => scrollToSection(id, { behavior: "auto" }));
+    };
+    revealPastEvent();
+    window.addEventListener("hashchange", revealPastEvent);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", revealPastEvent);
+    };
+  }, [pastEvents]);
+
   const featuredEvents = useMemo(
     () =>
       upcomingEvents

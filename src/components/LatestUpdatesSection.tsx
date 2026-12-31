@@ -91,7 +91,7 @@ export function LatestUpdatesSection({ updates = siteUpdates }: LatestUpdatesSec
         <SectionHeader
           kicker="Latest Updates"
           title="最新情報"
-          copy="SNS投稿・写真・お知らせを新しい順に。これからの出演はすぐ下のスケジュールへ。#ゆかJET の記録は特集にまとめています。"
+          copy="優花子さんのSNSから、舞台や日々のひとこま。"
         />
 
         <div className="grid gap-4 sm:grid-cols-3">
@@ -124,11 +124,9 @@ export function LatestUpdatesSection({ updates = siteUpdates }: LatestUpdatesSec
                     loading="lazy"
                     decoding="async"
                     className={
-                      update.imageLayout === "portrait-preview"
-                        ? "block aspect-[4/3] w-full object-cover object-top"
-                        : update.imageLayout === "contain"
-                          ? "block h-auto w-full sm:aspect-[4/3] sm:bg-ink sm:object-contain"
-                        : "block h-auto w-full sm:aspect-[4/3] sm:object-cover sm:object-top"
+                      update.imageLayout === "contain"
+                        ? "block h-auto w-full sm:aspect-[4/3] sm:bg-ink sm:object-contain"
+                        : "block h-auto w-full object-contain lg:aspect-[4/3] lg:object-cover lg:object-top"
                     }
                   />
                 </a>

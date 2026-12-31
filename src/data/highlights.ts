@@ -147,6 +147,18 @@ export const highlights: Highlight[] = [
       "2025年3月19日〜23日、萬劇場にて上演。ヴィレッタ役で出演。"
   },
   {
+    id: "kazuno-trip-2025-02",
+    year: "2025",
+    date: "2025年2月3日",
+    category: "観光・PR",
+    title: "秋田県鹿角市『鹿角市を巡る2泊3日旅』",
+    description: "優花子さんがモデルを務めた鹿角市の旅。全13回のシリーズの入口は、こちらのリールから。",
+    links: [
+      { label: "鹿角市の旅を見る（Instagram）", url: "https://www.instagram.com/reel/DFnU7Pfs0cK/" },
+      { label: "優花子さんの出演案内（SHOWROOM）", url: "https://www.showroom-live.com/room/profile?room_id=347571" }
+    ]
+  },
+  {
     id: "gojet-vol2-2024-11",
     year: "2024",
     date: "2024年11月",

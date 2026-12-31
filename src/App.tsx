@@ -110,7 +110,7 @@ function App() {
   return (
     <div className="min-h-screen bg-porcelain text-ink">
       <SiteHeader socialLinks={socialLinks} hasQuickNav />
-      <PriorityBanner />
+      <PriorityBanner nextEventId={nextEvent?.id} />
       <QuickNav />
       <main>
         {isLoading && (
@@ -122,78 +122,30 @@ function App() {
         {/* 1. 入口：今日・次の予定・最新情報を最短で確認する */}
         <GojetPerformancePanel />
         <Hero nextEvent={nextEvent} socialLinks={socialLinks} />
-        <TodayNextPanel todayEvents={todayEvents} nextEvent={nextEvent} />
-        <nav aria-label="目的別ナビゲーション" className="bg-porcelain px-4 pb-8 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <nav aria-label="目的別ナビゲーション" className="border-b border-champagne/30 bg-porcelain px-4">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 sm:grid-cols-4">
             {[
-              {
-                href: "#profile",
-                title: "初めての方へ",
-                copy: "プロフィールと、これまでの歩み。",
-                cta: "プロフィールへ"
-              },
-              {
-                href: "#updates",
-                title: "最新情報",
-                copy: "SNS投稿とお知らせ。新しい順。",
-                cta: "最新情報へ"
-              },
-              {
-                href: "#schedule",
-                title: "出演予定",
-                copy: "直近の出演と、終了した公演の記録。",
-                cta: "スケジュールへ"
-              },
-              {
-                href: "#stream-recaps",
-                title: "配信コーナー",
-                copy: "日付ごとに振り返る、配信の記録。",
-                cta: "配信コーナーへ"
-              }
-            ].map((item) => (
+              { href: "#profile", title: "プロフィール" },
+              { href: "#stream-recaps", title: "配信の記録" },
+              { href: "#x-posts", title: "X投稿と写真" },
+              { href: "/archive", title: "特集記事一覧" }
+            ].map(({ href, title }) => (
               <a
-                key={item.href}
-                href={item.href}
-                className="yukako-card yukako-card-interactive flex min-h-32 min-w-0 flex-col border-rosefog/25 bg-white p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
+                key={href}
+                href={href}
+                className="flex min-h-12 items-center justify-between gap-1 border-b border-champagne/20 text-sm font-bold text-rosefog hover:underline sm:min-h-16 sm:border-none sm:px-3"
               >
-                <span className="font-display text-xl text-ink">{item.title}</span>
-                <span className="mt-2 text-sm leading-6 text-ink/70">{item.copy}</span>
-                <span className="mt-auto inline-flex items-center gap-1 pt-3 text-sm font-bold text-champagneInk">
-                  {item.cta}
-                  <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-                </span>
+                {title}
+                <ArrowDownRight className="h-4 w-4 text-champagneInk" aria-hidden="true" />
               </a>
             ))}
-          </div>
-          <div className="mx-auto mt-4 max-w-7xl text-center">
-            <a href="#x-posts" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-rosefog underline underline-offset-4 hover:text-ink">
-              優花子さんのX投稿を写真付きで振り返る
-              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-            </a>
           </div>
         </nav>
         <SectionReveal>
           <LatestUpdatesSection />
         </SectionReveal>
-        <SectionReveal>
-          <XPostArchiveSection />
-        </SectionReveal>
-        <SectionReveal>
-          <NextDestinationSection />
-        </SectionReveal>
-        <SectionReveal>
-          <StreamRecapsSection />
-        </SectionReveal>
-        <SectionReveal>
-          <AkitaInuTourSection />
-        </SectionReveal>
-        <SectionReveal>
-          <KakunodateTourSection />
-        </SectionReveal>
-        <SectionReveal>
-          <OmagariHanabiSection />
-        </SectionReveal>
 
+        <TodayNextPanel todayEvents={todayEvents} nextEvent={nextEvent} />
         {/* 2. これからの出演：予定を確認してから応援へ */}
         <SectionReveal>
           <ScheduleSection
@@ -213,6 +165,25 @@ function App() {
             {source === "cache" ? "保存済みの予定を表示し、最新情報を確認しています。" : "現在は内蔵の予備データを表示しています。最新情報は各詳細リンクでもご確認ください。"}
           </p>
         )}
+
+        <SectionReveal>
+          <XPostArchiveSection />
+        </SectionReveal>
+        <SectionReveal>
+          <NextDestinationSection />
+        </SectionReveal>
+        <SectionReveal>
+          <StreamRecapsSection />
+        </SectionReveal>
+        <SectionReveal>
+          <AkitaInuTourSection />
+        </SectionReveal>
+        <SectionReveal>
+          <KakunodateTourSection />
+        </SectionReveal>
+        <SectionReveal>
+          <OmagariHanabiSection />
+        </SectionReveal>
 
         {/* 3. 代表プロジェクトの記録：#ゆかJET（公演・配信とも終了） */}
         <SectionReveal>

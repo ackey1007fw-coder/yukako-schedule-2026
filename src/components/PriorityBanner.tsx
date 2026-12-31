@@ -49,9 +49,10 @@ const todayTimeFromNextShowAt = (nextShowAt: string | undefined, now: Date) => {
 
 type PriorityBannerProps = {
   now?: Date;
+  nextEventId?: string;
 };
 
-export function PriorityBanner({ now: nowProp }: PriorityBannerProps = {}) {
+export function PriorityBanner({ now: nowProp, nextEventId }: PriorityBannerProps = {}) {
   const [isLive, setIsLive] = useState(false);
   const [nextShow, setNextShow] = useState<string>();
   const [nextShowAt, setNextShowAt] = useState<string>();
@@ -136,7 +137,8 @@ export function PriorityBanner({ now: nowProp }: PriorityBannerProps = {}) {
     }
     const latestUpdate = siteUpdates[0];
     const latestHref = latestUpdate?.anchor || latestUpdate?.sourceUrl;
-    if (latestUpdate && latestHref) {
+    // 直下の出演カードと同じ予定なら、告知は最新情報欄にまとめる。
+    if (latestUpdate && latestHref && latestHref !== `#event-${nextEventId}`) {
       items.push({
         id: "news",
         label: "最新ニュース",
@@ -148,7 +150,7 @@ export function PriorityBanner({ now: nowProp }: PriorityBannerProps = {}) {
       });
     }
     return items;
-  }, [isLive, nextShow, nextShowAt, now]);
+  }, [isLive, nextShow, nextShowAt, now, nextEventId]);
 
   const primary = announcements[0];
   if (!primary) return null;
@@ -165,7 +167,7 @@ export function PriorityBanner({ now: nowProp }: PriorityBannerProps = {}) {
       >
         <item.Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span className="shrink-0 text-xs font-black uppercase tracking-wide">{item.label}</span>
-        <span className="min-w-0 flex-1 font-bold leading-snug">{item.text}</span>
+        <span className={`min-w-0 flex-1 font-bold leading-snug ${item.id === "news" && !compact ? "max-sm:line-clamp-2 max-sm:text-sm" : ""}`}>{item.text}</span>
         <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
       </a>
     );

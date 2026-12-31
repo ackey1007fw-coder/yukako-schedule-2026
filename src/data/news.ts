@@ -970,6 +970,13 @@ export const news: NewsItem[] = [
     text: "秋田の映画館には『いぶりがっこ味のポップコーン』があるんです。大きな反響を呼んだ元投稿。",
     url: "https://x.com/mokoopy/status/2012824363620331966",
     listedAt: "2026.8.18"
+  },
+  {
+    date: "2023.4.16",
+    label: "X",
+    text: "秋田犬をソフトクリームでPR🍦 優花子さんとレティエのコラボが、2023年4月16日の秋田魁新報に載りました。",
+    url: "https://x.com/mokoopy/status/1647522075501015041",
+    listedAt: "2027.1.1"
   }
 ];
 

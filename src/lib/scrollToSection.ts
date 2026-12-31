@@ -57,6 +57,7 @@ export function scrollToSection(
     0,
     getDocumentTop(target) - getStickyNavigationBottom() - gap,
   );
-  window.scrollTo({ top, behavior });
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top, behavior: reduceMotion ? "instant" : behavior });
   return true;
 }

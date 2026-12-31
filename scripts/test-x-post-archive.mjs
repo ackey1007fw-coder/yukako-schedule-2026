@@ -30,6 +30,12 @@ assert.ok(xArchivePosts.some((post) => post.account === "mokoopy"));
 assert.ok(xArchivePosts.some((post) => post.account === "yukako_produce"));
 assert.ok(xArchivePosts.some((post) => post.images.length > 1), "複数画像の投稿を表示できること");
 
+const laitier = xArchivePosts.filter((post) => post.id === "mokoopy:1647522075501015041");
+assert.equal(laitier.length, 1);
+assert.equal(laitier[0].date, "2023.4.16", "過去の新聞掲載を新しい投稿として扱わない");
+assert.deepEqual(laitier[0].images, [], "紙面写真は転載せず元投稿へリンクする");
+assert.ok(!laitier[0].embedXPost);
+
 const goldenPosts = xArchivePosts.filter((post) => post.id === "yukako_produce:2113599620542824827");
 assert.equal(goldenPosts.length, 1, "10/23の公演告知を重複なく収録すること");
 const goldenPost = goldenPosts[0];

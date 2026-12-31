@@ -82,7 +82,7 @@ export function AvatarGallery() {
                 src={avatar.image}
                 alt={avatar.name}
                 className="aspect-square border border-rosefog/15"
-                imageClassName={isAvatarMode ? "object-contain p-4" : "object-cover object-top"}
+                imageClassName={isAvatarMode ? "p-4" : ""}
                 loading={index < 4 ? "eager" : "lazy"}
               />
             </div>

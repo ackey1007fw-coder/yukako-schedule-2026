@@ -74,7 +74,7 @@ export function ShowroomSection() {
               alt="吉井優花子 SHOWROOM"
               loading="eager"
               onError={() => setCoverFailed(true)}
-              className="block w-full object-cover lg:absolute lg:inset-0 lg:h-full"
+              className="block h-auto w-full object-contain lg:absolute lg:object-cover lg:inset-0 lg:h-full"
             />
             {showroomData?.isLive && (
               <span className="absolute left-4 top-4 inline-flex items-center gap-2 border border-white/30 bg-[#e0245e] px-3 py-1.5 text-xs font-black uppercase tracking-wide text-white shadow-paper">

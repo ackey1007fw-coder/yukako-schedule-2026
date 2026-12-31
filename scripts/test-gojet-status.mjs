@@ -1718,6 +1718,10 @@ try {
   );
   assert.match(afterQuickNavHtml, /href="#schedule"/);
   assert.match(afterQuickNavHtml, /ゆかJET/);
+  const visibleNav = afterQuickNavHtml.split("<button")[0];
+  for (const section of ["schedule", "updates", "gallery", "highlights"]) {
+    assert.ok(visibleNav.includes(`href="#${section}"`), `もっとを開かずに ${section} へ移動できること`);
+  }
   assert.ok(
     afterQuickNavHtml.indexOf('href="#schedule"') <
       afterQuickNavHtml.indexOf('href="#next"'),

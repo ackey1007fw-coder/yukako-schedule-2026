@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
@@ -146,20 +147,19 @@ export function PhotoGallerySection() {
   }, [selectedIndex]);
 
   return (
-    <section id="gallery" className="scroll-mt-32 bg-white py-16 sm:py-24">
+    <section id="gallery" className="scroll-mt-32 bg-white py-8 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
+        <div className="grid lg:grid-cols-[0.72fr_1.28fr] lg:gap-8 lg:items-end">
           <ActHeader
             act={5}
             eyebrow="Photo Gallery"
             title="写真で見る 優花子"
-            copy="舞台に立つ姿から、配信や日常のふとした表情まで。優花子さんのいろんな瞬間をどうぞ。"
           />
-          <div className="flex flex-col gap-3 border-y border-champagne/30 py-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-y border-champagne/30 py-2">
             <div className="flex items-center gap-3 text-sm font-bold text-ink/70">
               <Images className="h-5 w-5 text-champagne" aria-hidden="true" />
               <span>
-                Photo Selection・{photoOrder.length}枚
+                全{photoOrder.length}枚
                 <span className="ml-2 text-xs text-ink/45">
                   {visiblePhotos.length}枚表示中
                 </span>
@@ -167,7 +167,7 @@ export function PhotoGallerySection() {
             </div>
             <a
               href="#profile"
-              className="inline-flex min-h-12 items-center justify-center gap-2 border border-rosefog/40 bg-porcelain px-5 py-3 text-sm font-bold text-ink transition hover:border-champagne hover:bg-white"
+              className="inline-flex min-h-11 items-center justify-center gap-1 px-1 text-xs font-bold text-ink transition hover:border-champagne hover:bg-white"
             >
               <Sparkles className="h-4 w-4 text-champagne" aria-hidden="true" />
               プロフィールへ
@@ -210,7 +210,7 @@ export function PhotoGallerySection() {
                 alt={spotlightPhoto.alt}
                 loading="lazy"
                 decoding="async"
-                className="block h-auto max-h-[520px] w-full bg-ink/5 object-contain transition duration-700 group-hover:scale-[1.01]"
+                className="block h-auto w-full bg-ink/5 object-contain lg:max-h-[520px]"
               />
             </button>
             {/* min-w-0 必須: 中の w-max サムネイル帯が grid item の最小幅を
@@ -224,7 +224,7 @@ export function PhotoGallerySection() {
                 開くたびに、違う並びで。
               </p>
               <p className="mt-3 text-sm leading-7 text-ink/70">
-                大きな写真は自動で切り替わります。気になる1枚はタップで拡大。
+                気になる1枚はタップで拡大。
               </p>
               <div className="mt-5 overflow-hidden border-y border-rosefog/10 py-3">
                 <div className="yukako-photo-flow flex w-max gap-3">
@@ -242,7 +242,7 @@ export function PhotoGallerySection() {
                         aria-hidden="true"
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-contain"
                       />
                     </button>
                   ))}
@@ -282,7 +282,7 @@ export function PhotoGallerySection() {
                       current[photo.src] ? current : { ...current, [photo.src]: true },
                     )
                   }
-                  className="photo-gallery-image block w-full"
+                  className="block h-auto w-full object-contain"
                 />
               </button>
             </figure>
@@ -316,7 +316,7 @@ export function PhotoGallerySection() {
         )}
       </div>
 
-      {selectedPhoto && selectedIndex !== null && (
+      {selectedPhoto && selectedIndex !== null && createPortal(
         <div
           className="fixed inset-0 z-[999] h-[100dvh] overscroll-contain bg-ink px-3 py-4 text-white sm:px-6"
           role="dialog"
@@ -358,7 +358,7 @@ export function PhotoGallerySection() {
             </div>
 
             <div
-              className="relative mt-4 grid min-h-0 flex-1 place-items-center"
+              className="relative mt-4 flex min-h-0 flex-1 items-center justify-center"
               onTouchStart={swipeHandlers.onTouchStart}
               onTouchEnd={swipeHandlers.onTouchEnd}
             >
@@ -373,7 +373,7 @@ export function PhotoGallerySection() {
               <img
                 {...getResponsiveImageProps(selectedPhoto.src, "100vw")}
                 alt={selectedPhoto.alt}
-                className="max-h-[74vh] w-auto max-w-full object-contain shadow-paper"
+                className="max-h-full w-auto max-w-full object-contain shadow-paper"
               />
               <button
                 type="button"
@@ -392,7 +392,8 @@ export function PhotoGallerySection() {
               <span>{isPlaying ? "Auto Play" : "Paused"}</span>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );
