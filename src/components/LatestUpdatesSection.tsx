@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowDownRight, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
+import { ArrowDownRight, Camera, ChevronDown, ChevronUp, ExternalLink, ZoomIn } from "lucide-react";
 import {
   siteUpdates,
   sourceLinkLabel,
@@ -8,6 +8,9 @@ import {
 } from "../data/siteUpdates";
 import { getResponsiveImageProps } from "../lib/responsiveImage";
 import { SectionHeader } from "./SectionHeader";
+import { XPostEmbed } from "./XPostEmbed";
+import { getXArchiveIdentity, xArchivePosts, recentPhotoPosts } from "../data/xPostArchive";
+import { PhotoLightbox } from "./PhotoLightbox";
 
 const FEATURED_COUNT = 3;
 const ALL_CATEGORIES = "すべて";
@@ -63,6 +66,63 @@ function AdditionalSourceLink({ source }: { source: SiteUpdate["additionalSource
   );
 }
 
+function RecentPhotos() {
+  const [selected, setSelected] = useState<(typeof recentPhotoPosts)[number] | null>(null);
+  if (!recentPhotoPosts.length) return null;
+
+  return (
+    <section aria-label="最近の写真" className="mb-6 border-y border-champagne/40 bg-porcelain px-2 py-1 sm:px-4">
+      <div className="mb-1 flex flex-wrap items-center justify-between gap-x-2">
+        <h3 className="inline-flex items-center gap-2 font-display text-lg font-bold text-ink">
+          <Camera className="h-4 w-4 text-rosefog" aria-hidden="true" />
+          最近の写真
+        </h3>
+        <a href="#gallery" className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-rosefog hover:underline">
+          写真ギャラリーへ
+          <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+      <div className="grid grid-cols-3 gap-2 sm:gap-4">
+        {recentPhotoPosts.map((post) => (
+          <button
+            key={post.sourceUrl}
+            type="button"
+            aria-haspopup="dialog"
+            aria-label={`${post.date}の写真を拡大表示`}
+            onClick={() => setSelected(post)}
+            className="min-w-0 bg-white text-rosefog ring-1 ring-champagne/30 hover:ring-rosefog focus-visible:outline-rosefog"
+          >
+            <img
+              {...getResponsiveImageProps(post.images[0].src, "(min-width: 1280px) 384px, 30vw")}
+              alt={post.images[0].alt}
+              loading="lazy"
+              decoding="async"
+              className="block h-36 w-full object-contain sm:h-64 lg:h-80"
+            />
+            <span className="flex items-center justify-center gap-1 py-2 text-xs font-bold sm:text-sm">
+              {post.date}
+              <ZoomIn className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </button>
+        ))}
+      </div>
+      <a href="#x-posts" className="mt-1 flex min-h-11 items-center justify-end gap-1 text-sm font-bold text-rosefog hover:underline">
+        X投稿を写真付きで振り返る
+        <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+      </a>
+      {selected && (
+        <PhotoLightbox
+          photos={selected.images}
+          index={0}
+          sourceUrl={selected.sourceUrl}
+          onClose={() => setSelected(null)}
+          label={`${selected.date}の写真`}
+        />
+      )}
+    </section>
+  );
+}
+
 type LatestUpdatesSectionProps = { updates?: SiteUpdate[] };
 
 // トップページ上部の「最新情報」。散らばった更新を新しい順に集約して見せる。
@@ -70,7 +130,7 @@ type LatestUpdatesSectionProps = { updates?: SiteUpdate[] };
 export function LatestUpdatesSection({ updates = siteUpdates }: LatestUpdatesSectionProps = {}) {
   const [showAll, setShowAll] = useState(false);
   const [category, setCategory] = useState(ALL_CATEGORIES);
-
+  const [embeddedPosts, setEmbeddedPosts] = useState<Set<string>>(new Set());
   const featured = useMemo(() => pickFeatured(updates, FEATURED_COUNT), [updates]);
   const rest = useMemo(() => {
     const featuredIds = new Set(featured.map((update) => update.id));
@@ -94,17 +154,23 @@ export function LatestUpdatesSection({ updates = siteUpdates }: LatestUpdatesSec
           copy="優花子さんのSNSから、舞台や日々のひとこま。"
         />
 
+        <RecentPhotos />
+
         <div className="grid gap-4 sm:grid-cols-3">
           {featured.map((update, index) => {
             const related = update.relatedId
               ? updates.find((item) => item.id === update.relatedId)
               : undefined;
             const detailAnchor = detailAnchorOf(update);
+            const officialX = getXArchiveIdentity(update.sourceUrl);
+            const canEmbed = officialX?.account === "mokoopy" && !update.image &&
+              !xArchivePosts.some((post) => post.sourceUrl === officialX.sourceUrl && post.images.length > 0);
+            const showEmbed = canEmbed && embeddedPosts.has(update.id);
 
             return (
             <article
               key={update.id}
-              className="yukako-card flex flex-col overflow-hidden border-rosefog/15 bg-porcelain"
+              className="yukako-card flex min-w-0 flex-col overflow-hidden border-rosefog/15 bg-porcelain"
             >
               {update.image && (
                 <a
@@ -181,6 +247,27 @@ export function LatestUpdatesSection({ updates = siteUpdates }: LatestUpdatesSec
                     </span>
                   </a>
                 )}
+                {canEmbed && (
+                  <div className="mt-3 min-w-0 [&_iframe]:max-w-full">
+                    <button
+                      type="button"
+                      aria-expanded={showEmbed}
+                      onClick={() => setEmbeddedPosts((previous) => {
+                        const next = new Set(previous);
+                        if (next.has(update.id)) next.delete(update.id);
+                        else next.add(update.id);
+                        return next;
+                      })}
+                      className="min-h-11 w-full rounded-lg border border-rosefog/30 bg-white px-3 py-2 text-sm font-bold text-rosefog hover:bg-rosefog/5"
+                    >
+                      {showEmbed ? "埋め込みを閉じる" : "元投稿を表示（写真・動画も）"}
+                    </button>
+                    {showEmbed && (
+                      <XPostEmbed showSource url={officialX.sourceUrl} label={`${update.date}の優花子さんのX投稿`} />
+                    )}
+                    <p className="mt-1 text-xs leading-5 text-ink/60">Xの公式埋め込みです。写真や動画の表示は閲覧環境によって異なります。</p>
+                  </div>
+                )}
                 <p className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-4 text-sm font-bold">
                   {detailAnchor && (
                     <a
@@ -191,7 +278,7 @@ export function LatestUpdatesSection({ updates = siteUpdates }: LatestUpdatesSec
                       詳しく見る
                     </a>
                   )}
-                  {update.sourceUrl && (
+                  {update.sourceUrl && !showEmbed && (
                     <a
                       href={update.sourceUrl}
                       target="_blank"

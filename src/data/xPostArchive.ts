@@ -142,3 +142,11 @@ export function collectXArchivePosts(updates: SiteUpdate[]): XArchivePost[] {
 }
 
 export const xArchivePosts = collectXArchivePosts(siteUpdates);
+
+// 記事の告知画像や動画のポスターを除外し、投稿IDと照合した本人写真だけを見せる。
+export const recentPhotoPosts = xArchivePosts.flatMap((post) => {
+  const identity = getXArchiveIdentity(post.sourceUrl);
+  if (identity?.account !== "mokoopy") return [];
+  const images = verifiedXPostPhotos[identity.id];
+  return images?.length ? [{ date: post.date, sourceUrl: post.sourceUrl, images }] : [];
+}).slice(0, 3);

@@ -5,6 +5,7 @@ import { loadXEmbedScript } from "../lib/xEmbed";
 type XPostEmbedProps = {
   url: string;
   label: string;
+  showSource?: boolean;
 };
 
 type EmbedStatus = "loading" | "loaded" | "failed";
@@ -13,7 +14,7 @@ type EmbedStatus = "loading" | "loaded" | "failed";
 // これを超えたらスケルトンを消し、フォールバックのリンクカードへ切り替える。
 const EMBED_TIMEOUT_MS = 6000;
 
-export function XPostEmbed({ url, label }: XPostEmbedProps) {
+export function XPostEmbed({ url, label, showSource }: XPostEmbedProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<EmbedStatus>("loading");
 
@@ -31,13 +32,15 @@ export function XPostEmbed({ url, label }: XPostEmbedProps) {
 
     loadXEmbedScript()
       .then(() => {
-        if (cancelled || !window.twttr) throw new Error("twttr widgets unavailable");
-        return window.twttr.widgets.load(containerRef.current ?? undefined);
+        if (cancelled || timedOut || !containerRef.current || !window.twttr) throw new Error("twttr widgets unavailable");
+        return window.twttr.widgets.load(containerRef.current);
       })
-      .then((elements) => {
+      .then(() => {
         if (cancelled || timedOut) return;
         window.clearTimeout(timeoutId);
-        setStatus(elements.length > 0 ? "loaded" : "failed");
+        // widgets.load() は投稿が描画されても戻り値が undefined の場合がある。
+        // 生成された投稿フレームの有無を判定する。写真の有無はX側が決める。
+        setStatus(containerRef.current?.querySelector("iframe") ? "loaded" : "failed");
       })
       .catch(() => {
         if (!cancelled && !timedOut) setStatus("failed");
@@ -65,6 +68,20 @@ export function XPostEmbed({ url, label }: XPostEmbedProps) {
             />
           )}
         </div>
+      )}
+      {showSource && status !== "failed" && (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-rosefog underline underline-offset-4"
+        >
+          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          Xで見る
+        </a>
+      )}
+      {showSource && status === "failed" && (
+        <p role="status" className="mb-2 text-sm text-ink/75">投稿を読み込めませんでした。</p>
       )}
       {status === "failed" && (
         <a

@@ -2,7 +2,7 @@ declare global {
   interface Window {
     twttr?: {
       widgets: {
-        load: (element?: HTMLElement) => Promise<Element[]>;
+        load: (element?: HTMLElement) => Promise<void | Element[]>;
       };
     };
   }

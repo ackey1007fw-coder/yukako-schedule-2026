@@ -147,6 +147,32 @@ jobs:
                 for (const url of [goldenPostUrl, "https://x.com/mokoopy/status/2123107414807662882", "https://x.com/mokoopy/status/2134621663677583682"]) {
                   assert.equal(await page.locator('#updates a:not([aria-hidden="true"])[href="' + url + '"]').count(), 1, "元投稿リンクを履歴に1件ずつ残す");
                 }
+                // 最新情報の本人写真は画像取得を増やさず、既存画像で見られること。
+                const recentPhotoButtons = page.locator('#updates button[aria-label$="の写真を拡大表示"]');
+                assert.equal(await recentPhotoButtons.count(), 3, "最近の本人確認済み写真3投稿を表示");
+                for (const button of await recentPhotoButtons.all()) {
+                  await button.scrollIntoViewIfNeeded();
+                  const photo = button.locator("img");
+                  await decodeImage(photo);
+                  assert.ok(await photo.evaluate(image => image.naturalWidth > 0 && getComputedStyle(image).objectFit === "contain"), "写真を切り抜かず実表示");
+                  const box = await button.boundingBox();
+                  assert.ok(box && box.x >= 0 && box.x + box.width <= width, "写真カードが幅内に収まる");
+                }
+                await recentPhotoButtons.first().click();
+                const recentPhotoDialog = page.getByRole("dialog");
+                await decodeImage(recentPhotoDialog.locator("img"));
+                assert.equal(await recentPhotoDialog.locator("img").evaluate(image => getComputedStyle(image).objectFit), "contain", "拡大写真も全体表示");
+                await recentPhotoDialog.getByRole("button", { name: "閉じる", exact: true }).click();
+                const latestEmbedButton = page.locator("#updates article").getByRole("button", { name: "元投稿を表示（写真・動画も）", exact: true });
+                // 投稿内容の入れ替わりで埋め込み対象がない場合は、写真の表示を優先して続行。
+                if (await latestEmbedButton.count() > 0) {
+                  await latestEmbedButton.first().click();
+                  const embedFallback = page.locator("#updates article").getByRole("link", { name: /の優花子さんのX投稿（Xで開く）$/ }).first();
+                  await embedFallback.waitFor({ state: "visible" });
+                  assert.match(await embedFallback.getAttribute("href"), /^https:\/\/x\.com\/mokoopy\/status\/\d+$/, "埋め込み不能時も本人の元投稿へ");
+                  log("Latest photo embed fallback QA passed:", width);
+                }
+                log("Recent verified photo rendering and lightbox QA passed:", width);
                 const loadMoreArchive = xArchive.getByRole("button", { name: "過去の投稿をもっと見る" });
                 const oldestPhotoUrl = "https://x.com/mokoopy/status/2113254122300575911";
                 while (await articleWithUrl(oldestPhotoUrl).count() === 0) {

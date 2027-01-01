@@ -13,7 +13,7 @@ const bundle = await build({
   logLevel: "silent"
 });
 const source = Buffer.from(bundle.outputFiles[0].contents).toString("base64");
-const { xArchivePosts, getXArchiveIdentity, collectXArchivePosts } =
+const { xArchivePosts, getXArchiveIdentity, collectXArchivePosts, recentPhotoPosts } =
   await import(`data:text/javascript;base64,${source}`);
 
 assert.equal(
@@ -24,7 +24,19 @@ assert.equal(getXArchiveIdentity("https://x.com/stranger/status/123"), null);
 assert.equal(getXArchiveIdentity("https://x.com/mokoopy"), null);
 assert.equal(getXArchiveIdentity("https://www.instagram.com/yoppy_777"), null);
 
-assert.ok(xArchivePosts.length >= 40, "既存のX投稿が十分に収録されていること");
+assert.ok(xArchivePosts.length >= 162, "既存のX投稿が十分に収録されていること");
+assert.equal(recentPhotoPosts.length, 3);
+assert.equal(new Set(recentPhotoPosts.map(post => post.sourceUrl)).size, 3);
+let lastIndex = -1;
+for (const post of recentPhotoPosts) {
+  const index = xArchivePosts.findIndex(item => item.sourceUrl === post.sourceUrl);
+  assert.ok(index > lastIndex, "本人の投稿を投稿日順に表示");
+  assert.equal(xArchivePosts[index].account, "mokoopy");
+  assert.ok(post.images.length > 0 && post.images.every(photo =>
+    xArchivePosts[index].images.some(item => item.src === photo.src)
+  ), "同じ投稿に登録済みの写真だけを使用");
+  lastIndex = index;
+}
 assert.equal(new Set(xArchivePosts.map((post) => post.id)).size, xArchivePosts.length);
 assert.ok(xArchivePosts.some((post) => post.account === "mokoopy"));
 assert.ok(xArchivePosts.some((post) => post.account === "yukako_produce"));
