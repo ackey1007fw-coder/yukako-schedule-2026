@@ -15,9 +15,32 @@ const driveYukakoPhotos: GalleryPhoto[] = Array.from({ length: 118 }, (_, index)
   };
 });
 
-// 12/15の2枚目は食事の写真。投稿アーカイブでのみ掲載する。
-export const recentGalleryPhotos: GalleryPhoto[] = Object.entries(winterPostPhotos)
-  .flatMap(([id, images]) => id === "2132792744888463392" ? images.slice(0, 1) : images);
+// 元日のInstagramは投稿順で掲載。人物スライドには4枚目だけを加える。
+export const newYearPhotos: GalleryPhoto[] = [
+  {
+    src: "/images/yukako-new-year-2027-01-01-1.jpg",
+    alt: "紅白のかまぼこを花やハートの形に飾り切りした一皿"
+  },
+  {
+    src: "/images/yukako-new-year-2027-01-01-2.jpg",
+    alt: "飾り切りのかまぼこ、煮物、黒豆などが並ぶお正月の食卓"
+  },
+  {
+    src: "/images/yukako-new-year-2027-01-01-3.jpg",
+    alt: "青菜の上にちいかわのかまぼこをのせたお椀"
+  },
+  {
+    src: "/images/yukako-new-year-2027-01-01-4.jpg",
+    alt: "花形の手作りクッキーを盛った赤いお皿を手に、笑顔の吉井優花子さん"
+  }
+];
+
+export const recentGalleryPhotos: GalleryPhoto[] = [
+  newYearPhotos[3],
+  // 12/15の2枚目は食事の写真。投稿アーカイブでのみ掲載する。
+  ...Object.entries(winterPostPhotos)
+    .flatMap(([id, images]) => id === "2132792744888463392" ? images.slice(0, 1) : images)
+];
 
 export const galleryPhotos: GalleryPhoto[] = [
   ...recentGalleryPhotos,
@@ -121,8 +144,8 @@ export const galleryUpdate: {
   note: string;
   url: string;
 } = {
-  date: "2026.12.26",
-  platform: "X",
-  note: "雪の秋田とクリスマスツリーの前で。白いコート姿の優花子さんの写真を2枚追加",
-  url: "https://x.com/mokoopy/status/2136828337129750821"
+  date: "2027.1.1",
+  platform: "Instagram",
+  note: "優花子さんのお正月。飾り切りのおせちと手作りクッキー、写真4枚",
+  url: "https://www.instagram.com/yoppy_777/p/DhqEw5cmVsZ/"
 };

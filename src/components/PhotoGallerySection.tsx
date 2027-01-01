@@ -13,7 +13,8 @@ import {
   Sparkles,
   X
 } from "lucide-react";
-import { galleryPhotos, galleryUpdate, recentGalleryPhotos } from "../data/photos";
+import { PhotoLightbox } from "./PhotoLightbox";
+import { galleryPhotos, galleryUpdate, newYearPhotos, recentGalleryPhotos } from "../data/photos";
 import { getResponsiveImageProps } from "../lib/responsiveImage";
 import { ActHeader } from "./ActHeader";
 
@@ -55,6 +56,40 @@ function useSwipe(onLeft: () => void, onRight: () => void) {
   );
 
   return { onTouchStart, onTouchEnd };
+}
+
+function NewYearAlbum() {
+  const [index, setIndex] = useState<number | null>(null);
+  const title = "2027年 お正月のアルバム";
+
+  return (
+    <section id="gallery-new-year-2027" aria-label={title} className="mt-5 scroll-mt-32">
+      <h3 className="mb-2 font-display text-lg font-bold text-ink">{title}</h3>
+      <div className="grid grid-cols-4 gap-2 sm:gap-4">
+        {newYearPhotos.map((photo, i) => (
+          <button
+            key={photo.src}
+            type="button"
+            aria-label={`${photo.alt}を拡大表示`}
+            aria-haspopup="dialog"
+            onClick={() => setIndex(i)}
+            className="min-w-0 bg-porcelain ring-1 ring-champagne/30 hover:ring-rosefog focus-visible:outline-rosefog"
+          >
+            <img
+              {...getResponsiveImageProps(photo.src, "(min-width: 1280px) 288px, 24vw")}
+              alt={photo.alt}
+              loading="lazy"
+              decoding="async"
+              className="block aspect-[4/5] w-full object-contain"
+            />
+          </button>
+        ))}
+      </div>
+      {index !== null && (
+        <PhotoLightbox photos={newYearPhotos} index={index} label={title} onClose={() => setIndex(null)} />
+      )}
+    </section>
+  );
 }
 
 export function PhotoGallerySection() {
@@ -193,6 +228,8 @@ export function PhotoGallerySection() {
             </span>
           </span>
         </a>
+
+        <NewYearAlbum />
 
         {spotlightPhoto && (
           <div className="mt-8 grid gap-4 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">

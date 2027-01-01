@@ -2,7 +2,7 @@ import { goldenGlassPostPhotos } from "./goldenGlassPhotos";
 import { winterPostPhotos } from "./winterPostPhotos";
 import { gojetFeatureUpdates } from "./gojetFeatureUpdates";
 import { news } from "./news";
-import { galleryUpdate } from "./photos";
+import { galleryUpdate, newYearPhotos } from "./photos";
 import siteContent from "./siteContent.json";
 import { isReusableInstagramProfileUrl } from "../lib/sourceUrl";
 
@@ -424,6 +424,11 @@ const newsContext: Partial<Record<string, Pick<SiteUpdate, "summary" | "addition
       url: "https://www.sakigake.jp/news/article/20230416AK0017/",
       label: "秋田魁新報の記事"
     }
+  },
+  "https://www.instagram.com/yoppy_777/p/DhqEw5cmVsZ/": {
+    image: newYearPhotos[3],
+    imageLayout: "contain",
+    anchor: "#gallery-new-year-2027"
   },
   "https://www.instagram.com/yoppy_777/p/Dhk11g4mayl/": { anchor: "#event-yukako-kakizome-2027-01-10" },
   "https://x.com/mokoopy/status/2136828337129750821": {

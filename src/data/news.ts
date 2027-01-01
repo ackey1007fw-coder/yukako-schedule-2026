@@ -15,6 +15,13 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    date: "2027.1.1",
+    label: "Instagram",
+    text: "優花子さんから新年のご挨拶🎍 今年もかまぼこを飾り切りに。花形のクッキーは、次こそ好みのさくほろ食感に🍪",
+    url: "https://www.instagram.com/yoppy_777/p/DhqEw5cmVsZ/",
+    listedAt: "2027.1.2"
+  },
+  {
     date: "2026.12.31",
     label: "Instagram",
     text: "一年の終わりに、優花子さんからありがとうのご挨拶。ヘアドネーションのために伸ばしていた髪を33cmカット✂️",
