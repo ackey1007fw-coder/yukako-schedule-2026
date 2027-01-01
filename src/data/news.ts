@@ -17,7 +17,7 @@ export const news: NewsItem[] = [
   {
     date: "2026.12.31",
     label: "Instagram",
-    text: "一年の終わりに、優花子さんからありがとうのご挨拶。ヘアドネーションのために伸ばしていた髪を、33cmカットしたことも振り返っています✂️",
+    text: "一年の終わりに、優花子さんからありがとうのご挨拶。ヘアドネーションのために伸ばしていた髪を33cmカット✂️",
     url: "https://www.instagram.com/yoppy_777/p/DhneuqhGXic/",
     listedAt: "2027.1.1"
   },
