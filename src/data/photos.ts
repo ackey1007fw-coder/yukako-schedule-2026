@@ -1,3 +1,4 @@
+import { newYearPhotos, newYearPostUrl } from "./newYearPhotos";
 import { goldenGlassPostPhotos } from "./goldenGlassPhotos";
 import { winterPostPhotos } from "./winterPostPhotos";
 
@@ -14,26 +15,6 @@ const driveYukakoPhotos: GalleryPhoto[] = Array.from({ length: 118 }, (_, index)
     alt: `吉井優花子さんのフォトアーカイブ（2026年2月〜7月・${number}枚目）`
   };
 });
-
-// 元日のInstagramは投稿順で掲載。人物スライドには4枚目だけを加える。
-export const newYearPhotos: GalleryPhoto[] = [
-  {
-    src: "/images/yukako-new-year-2027-01-01-1.jpg",
-    alt: "紅白のかまぼこを花やハートの形に飾り切りした一皿"
-  },
-  {
-    src: "/images/yukako-new-year-2027-01-01-2.jpg",
-    alt: "飾り切りのかまぼこ、煮物、黒豆などが並ぶお正月の食卓"
-  },
-  {
-    src: "/images/yukako-new-year-2027-01-01-3.jpg",
-    alt: "青菜の上にちいかわのかまぼこをのせたお椀"
-  },
-  {
-    src: "/images/yukako-new-year-2027-01-01-4.jpg",
-    alt: "花形の手作りクッキーを盛った赤いお皿を手に、笑顔の吉井優花子さん"
-  }
-];
 
 export const recentGalleryPhotos: GalleryPhoto[] = [
   newYearPhotos[3],
@@ -146,6 +127,6 @@ export const galleryUpdate: {
 } = {
   date: "2027.1.1",
   platform: "Instagram",
-  note: "優花子さんのお正月。飾り切りのおせちと手作りクッキー、写真4枚",
-  url: "https://www.instagram.com/yoppy_777/p/DhqEw5cmVsZ/"
+  note: "手作りクッキーを手にした優花子さんの写真を追加",
+  url: newYearPostUrl
 };

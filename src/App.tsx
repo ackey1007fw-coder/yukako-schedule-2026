@@ -22,6 +22,7 @@ import { LinksSection } from "./components/LinksSection";
 import { MissGrandJapanManagementSection } from "./components/MissGrandJapanManagementSection";
 import { NowProducingSection } from "./components/NowProducingSection";
 import { OmagariHanabiSection } from "./components/OmagariHanabiSection";
+import { NewYearAlbum } from "./components/NewYearAlbum";
 import { PhotoGallerySection } from "./components/PhotoGallerySection";
 import { BabySharkLiveSection } from "./components/BabySharkLiveSection";
 import { OjosamaBandSection } from "./components/OjosamaBandSection";
@@ -239,6 +240,9 @@ function App() {
         </SectionReveal>
         <SectionReveal>
           <AkitaRootsSection />
+        </SectionReveal>
+        <SectionReveal>
+          <NewYearAlbum />
         </SectionReveal>
         <SectionReveal>
           <PhotoGallerySection />

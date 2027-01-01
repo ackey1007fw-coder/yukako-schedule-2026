@@ -1580,21 +1580,27 @@ try {
     kakunodateHtml.includes("yukako-kakunodate-forest-smile-2026-09-03.jpg"),
     "角館セクションに緑の中で微笑む写真が無い"
   );
-  const { galleryPhotos, newYearPhotos, recentGalleryPhotos } = await server.ssrLoadModule("/src/data/photos.ts");
+  const { newYearPhotos } = await server.ssrLoadModule("/src/data/newYearPhotos.ts");
+  const { galleryPhotos, recentGalleryPhotos } = await server.ssrLoadModule("/src/data/photos.ts");
   const newYearUrl = "https://www.instagram.com/yoppy_777/p/DhqEw5cmVsZ/";
   const newYearUpdates = latestSiteUpdates.filter(update => update.sourceUrl === newYearUrl);
   assert.equal(newYearUpdates.length, 1, "元日のNEWSとギャラリー更新をまとめる");
   assert.equal(newYearUpdates[0].date, "2027.1.1");
-  assert.equal(newYearUpdates[0].anchor, "#gallery-new-year-2027");
+  assert.equal(newYearUpdates[0].anchor, "#new-year-2027");
   assert.deepEqual(newYearPhotos.map(photo => photo.src),
     [1, 2, 3, 4].map(i => `/images/yukako-new-year-2027-01-01-${i}.jpg`));
   assert.deepEqual(newYearUpdates[0].image, newYearPhotos[3]);
   const { PhotoGallerySection } = await server.ssrLoadModule("/src/components/PhotoGallerySection.tsx");
-  const albumHtml = renderToStaticMarkup(createElement(PhotoGallerySection))
-    .split('id="gallery-new-year-2027"')[1]?.split("</section>")[0];
-  assert.ok(albumHtml, "新着から元日のアルバムに移動できる");
+  const { NewYearAlbum } = await server.ssrLoadModule("/src/components/NewYearAlbum.tsx");
+  const albumHtml = renderToStaticMarkup(createElement(NewYearAlbum));
+  const galleryHtml = renderToStaticMarkup(createElement(PhotoGallerySection));
+  assert.ok(albumHtml.includes('id="new-year-2027"') && albumHtml.includes(newYearUrl));
+  assert.ok(galleryHtml.includes('href="#new-year-2027"'), "人物ギャラリーから別のアルバムへ移動できる");
   for (const photo of newYearPhotos) {
     assert.ok(existsSync(`public${photo.src}`) && photo.alt && albumHtml.includes(`src="${photo.src}"`));
+  }
+  for (const food of newYearPhotos.slice(0, 3)) {
+    assert.ok(!galleryHtml.includes(food.src), "料理の写真は人物ギャラリーの外に置く");
   }
   assert.deepEqual(galleryPhotos.filter(photo => photo.src.includes("yukako-new-year-2027-")),
     [newYearPhotos[3]], "人物スライドにはクッキーを手にした4枚目だけを追加");
