@@ -194,6 +194,14 @@ export function PhotoGallerySection() {
           </span>
         </a>
 
+        <a
+          href="#new-year-2027"
+          className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-rosefog hover:underline"
+        >
+          <Images className="h-4 w-4" aria-hidden="true" />
+          お正月のアルバムを見る（4枚）
+        </a>
+
         {spotlightPhoto && (
           <div className="mt-8 grid gap-4 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">
             <button

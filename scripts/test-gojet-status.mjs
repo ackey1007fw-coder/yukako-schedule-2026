@@ -1580,13 +1580,37 @@ try {
     kakunodateHtml.includes("yukako-kakunodate-forest-smile-2026-09-03.jpg"),
     "角館セクションに緑の中で微笑む写真が無い"
   );
+  const { newYearPhotos } = await server.ssrLoadModule("/src/data/newYearPhotos.ts");
   const { galleryPhotos, recentGalleryPhotos } = await server.ssrLoadModule("/src/data/photos.ts");
-  assert.ok(galleryPhotos.length >= 179, "既存のギャラリー写真を維持");
-  assert.equal(recentGalleryPhotos.length, 25);
-  assert.equal(galleryPhotos[1].src, "/images/yukako-2026-nov-dec/yukako-2026-12-22-2059-01.jpg");
-  assert.equal(galleryPhotos[0].src, "/images/yukako-2026-nov-dec/yukako-2026-12-26-2315-01.jpg");
+  const newYearUrl = "https://www.instagram.com/yoppy_777/p/DhqEw5cmVsZ/";
+  const newYearUpdates = latestSiteUpdates.filter(update => update.sourceUrl === newYearUrl);
+  assert.equal(newYearUpdates.length, 1, "元日のNEWSとギャラリー更新をまとめる");
+  assert.equal(newYearUpdates[0].date, "2027.1.1");
+  assert.equal(newYearUpdates[0].anchor, "#new-year-2027");
+  assert.deepEqual(newYearPhotos.map(photo => photo.src),
+    [1, 2, 3, 4].map(i => `/images/yukako-new-year-2027-01-01-${i}.jpg`));
+  assert.deepEqual(newYearUpdates[0].image, newYearPhotos[3]);
+  const { PhotoGallerySection } = await server.ssrLoadModule("/src/components/PhotoGallerySection.tsx");
+  const { NewYearAlbum } = await server.ssrLoadModule("/src/components/NewYearAlbum.tsx");
+  const albumHtml = renderToStaticMarkup(createElement(NewYearAlbum));
+  const galleryHtml = renderToStaticMarkup(createElement(PhotoGallerySection));
+  assert.ok(albumHtml.includes('id="new-year-2027"') && albumHtml.includes(newYearUrl));
+  assert.ok(galleryHtml.includes('href="#new-year-2027"'), "人物ギャラリーから別のアルバムへ移動できる");
+  for (const photo of newYearPhotos) {
+    assert.ok(existsSync(`public${photo.src}`) && photo.alt && albumHtml.includes(`src="${photo.src}"`));
+  }
+  for (const food of newYearPhotos.slice(0, 3)) {
+    assert.ok(!galleryHtml.includes(food.src), "料理の写真は人物ギャラリーの外に置く");
+  }
+  assert.deepEqual(galleryPhotos.filter(photo => photo.src.includes("yukako-new-year-2027-")),
+    [newYearPhotos[3]], "人物スライドにはクッキーを手にした4枚目だけを追加");
+  assert.ok(galleryPhotos.length >= 180, "既存のギャラリー写真を維持");
+  assert.equal(recentGalleryPhotos.length, 26);
+  assert.deepEqual(galleryPhotos[0], newYearPhotos[3]);
+  assert.equal(galleryPhotos[1].src, "/images/yukako-2026-nov-dec/yukako-2026-12-26-2315-01.jpg");
+  assert.equal(galleryPhotos[2].src, "/images/yukako-2026-nov-dec/yukako-2026-12-22-2059-01.jpg");
   assert.deepEqual(galleryPhotos.slice(0, recentGalleryPhotos.length), recentGalleryPhotos);
-  assert.equal(new Set(recentGalleryPhotos.map(photo => photo.src)).size, 25);
+  assert.equal(new Set(recentGalleryPhotos.map(photo => photo.src)).size, 26);
   assert.ok(!galleryPhotos.some(photo => photo.src.endsWith("12-15-1959-02.jpg")), "朝食写真は投稿内だけに載せる");
   const previousGalleryPhotos = galleryPhotos.slice(recentGalleryPhotos.length);
   assert.deepEqual(previousGalleryPhotos.slice(0, 4).map(photo => photo.src), [
