@@ -268,6 +268,29 @@ const xShareDup = prepareNewsAddition({
 assert.equal(xShareDup.ok, false);
 assert.match(xShareDup.errors.join("\n"), /同一URL/);
 
+// URL末尾の共有情報・写真番号やアカウント表記が違っても同じ投稿。
+for (const url of [
+  "https://x.com/mokoopy/status/2076682572550267389?5F=share&s=46",
+  "https://twitter.com/Mokoopy/status/2076682572550267389/photo/1",
+  "https://x.com/i/web/status/2076682572550267389"
+]) {
+  const duplicate = prepareNewsAddition({
+    source: snsSource,
+    filePath: "/tmp/sns-news.ts",
+    date: "2026.7.19",
+    label: "X",
+    text: "同じ投稿の別の共有リンク",
+    url,
+    write: true
+  });
+  assert.ok(duplicate.duplicateUrl);
+  assert.equal(duplicate.nextSource, null);
+}
+assert.equal(findDuplicateUrl(extractNewsItems(snsSource),
+  "https://x.com/mokoopy/status/2076682572550267390"), null);
+assert.equal(findDuplicateUrl(extractNewsItems(snsSource),
+  "https://example.com/mokoopy/status/2076682572550267389"), null);
+
 const twitterDup = prepareNewsAddition({
   source: snsSource,
   filePath: "/tmp/sns-news.ts",
@@ -335,6 +358,22 @@ assert.equal(
   findDuplicateUrl([{ url: "https://example.com/ticket?seat=A2" }], "https://example.com/ticket?seat=A1"),
   null
 );
+
+// 投稿ごとのコメントや任意フィールドで既存の項目が抜け落ちないこと。
+const annotatedSource = sampleSource
+  .replace('date: "2026.7.13"', '// 掲載日についての補足\n    date: "2026.7.13"')
+  .replace('status/1"', 'status/1", listedAt: "2026.7.14", siteUpdateId: "sample", embedXPost: true,');
+const annotated = extractNewsItems(annotatedSource);
+assert.equal(annotated.length, 2);
+assert.equal(annotated[0].embedXPost, true);
+assert.equal(annotated[0].siteUpdateId, "sample");
+assert.equal(annotated[0].listedAt, "2026.7.14");
+assert.equal(extractNewsItems(annotatedSource.replace("true,", "false,"))[0].embedXPost, false);
+
+// 新しいフィールドを追加したときにも、実データ全件を重複判定できること。
+const realUrls = Array.from(realNewsSource.matchAll(/^\s*url:\s*"([^"]+)"/gm), (m) => m[1]);
+assert.ok(realUrls.length > 0);
+assert.deepEqual(extractNewsItems(realNewsSource).map((item) => item.url), realUrls);
 
 // --- 本物の news.ts がテストで壊れていないこと ---
 const afterReal = readFileSync(realNewsPath, "utf8");
