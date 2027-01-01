@@ -149,6 +149,7 @@ const INSTAGRAM_SHARE_QUERY_PARAMS = new Set(["igsh", "igshid"]);
  * 重複判定専用のURL正規化。元の文字列は書き換えない。
  * - hostname 小文字化、先頭 www. 除去、hash 除去、末尾スラッシュ統一
  * - x.com と twitter.com を同一ホストとして扱う
+ * - Xの投稿リンクは共有用の末尾・ユーザー名に依存せず投稿IDで比較
  * - X/Instagram の共有用 query、一般的な utm_* のみ除去
  */
 export function normalizeUrlForCompare(url) {
@@ -162,6 +163,11 @@ export function normalizeUrlForCompare(url) {
   let host = parsed.hostname.toLowerCase();
   if (host.startsWith("www.")) host = host.slice(4);
   if (host === "twitter.com") host = "x.com";
+
+  if (host === "x.com") {
+    const status = parsed.pathname.match(/^\/(?:\w+|i\/web)\/status\/(\d+)(?:\/(?:photo|video)\/\d+)?\/?$/i);
+    if (status) return "https://x.com/i/status/" + status[1];
+  }
 
   const kept = new URLSearchParams();
   for (const [key, value] of parsed.searchParams) {
@@ -194,7 +200,7 @@ export function normalizeTextForCompare(text) {
 export function extractNewsItems(source) {
   const items = [];
   const itemRe =
-    /\{\s*date:\s*"((?:\\.|[^"\\])*)"\s*,\s*label:\s*"((?:\\.|[^"\\])*)"\s*,\s*text:\s*"((?:\\.|[^"\\])*)"\s*,\s*url:\s*"((?:\\.|[^"\\])*)"(?:\s*,\s*listedAt:\s*"((?:\\.|[^"\\])*)")?(?:\s*,\s*siteUpdateId:\s*"((?:\\.|[^"\\])*)")?\s*\}/g;
+    /\{\s*(?:\/\/[^\r\n]*\r?\n\s*)*date:\s*"((?:\\.|[^"\\])*)"\s*,\s*label:\s*"((?:\\.|[^"\\])*)"\s*,\s*text:\s*"((?:\\.|[^"\\])*)"\s*,\s*url:\s*"((?:\\.|[^"\\])*)"(?:\s*,\s*listedAt:\s*"((?:\\.|[^"\\])*)")?(?:\s*,\s*siteUpdateId:\s*"((?:\\.|[^"\\])*)")?(?:\s*,\s*embedXPost:\s*(true|false))?\s*,?\s*\}/g;
   let match;
   while ((match = itemRe.exec(source)) !== null) {
     items.push({
@@ -203,7 +209,8 @@ export function extractNewsItems(source) {
       text: unescapeTsString(match[3]),
       url: unescapeTsString(match[4]),
       ...(match[5] ? { listedAt: unescapeTsString(match[5]) } : {}),
-      ...(match[6] ? { siteUpdateId: unescapeTsString(match[6]) } : {})
+      ...(match[6] ? { siteUpdateId: unescapeTsString(match[6]) } : {}),
+      ...(match[7] !== undefined ? { embedXPost: match[7] === "true" } : {})
     });
   }
   return items;
