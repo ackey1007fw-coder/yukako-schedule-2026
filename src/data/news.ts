@@ -15,6 +15,13 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    date: "2026.12.31",
+    label: "Instagram",
+    text: "一年の終わりに、優花子さんからありがとうのご挨拶。ヘアドネーションのために伸ばしていた髪を33cmカット✂️",
+    url: "https://www.instagram.com/yoppy_777/p/DhneuqhGXic/",
+    listedAt: "2027.1.1"
+  },
+  {
     date: "2026.12.30",
     label: "Instagram",
     text: "1月10日（日）、秋田県新春書初め席書大会で優花子さんが司会を務めます。会場は秋田県立武道館です。",
