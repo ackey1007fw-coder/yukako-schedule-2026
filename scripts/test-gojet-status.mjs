@@ -1581,11 +1581,14 @@ try {
     "角館セクションに緑の中で微笑む写真が無い"
   );
   const { newYearPhotos } = await server.ssrLoadModule("/src/data/newYearPhotos.ts");
-  const { galleryPhotos, recentGalleryPhotos } = await server.ssrLoadModule("/src/data/photos.ts");
+  const { galleryPhotos, galleryUpdate, recentGalleryPhotos } = await server.ssrLoadModule("/src/data/photos.ts");
   const newYearUrl = "https://www.instagram.com/yoppy_777/p/DhqEw5cmVsZ/";
+  // 元投稿の公開時刻は 2027-01-01T15:00:26Z（日本時間では1月2日）。
+  const newYearPostDateJst = "2027.1.2";
   const newYearUpdates = latestSiteUpdates.filter(update => update.sourceUrl === newYearUrl);
-  assert.equal(newYearUpdates.length, 1, "元日のNEWSとギャラリー更新をまとめる");
-  assert.equal(newYearUpdates[0].date, "2027.1.1");
+  assert.equal(newYearUpdates.length, 1, "お正月のNEWSとギャラリー更新をまとめる");
+  assert.equal(newYearUpdates[0].date, newYearPostDateJst, "新着では日本時間の投稿日を表示");
+  assert.equal(galleryUpdate.date, newYearPostDateJst, "ギャラリーも元投稿の日本時間の日付を表示");
   assert.equal(newYearUpdates[0].anchor, "#new-year-2027");
   assert.deepEqual(newYearPhotos.map(photo => photo.src),
     [1, 2, 3, 4].map(i => `/images/yukako-new-year-2027-01-01-${i}.jpg`));
