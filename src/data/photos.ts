@@ -125,7 +125,7 @@ export const galleryUpdate: {
   note: string;
   url: string;
 } = {
-  date: "2027.1.1",
+  date: "2027.1.2",
   platform: "Instagram",
   note: "手作りクッキーを手にした優花子さんの写真を追加",
   url: newYearPostUrl
